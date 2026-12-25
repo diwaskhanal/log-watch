@@ -15,7 +15,7 @@ from log_watch import __version__
 from log_watch.findings import Finding, facts, when
 from log_watch.output.report import Report
 
-_MAX_TIMELINE = 40
+_MAX_TIMELINE = 12
 
 _CSS = """
 :root{color-scheme:light dark;--page:#f6f6f4;--card:#fff;--ink:#1c1c1a;--soft:#5f5e5a;
@@ -89,9 +89,7 @@ def _timeline(report: Report) -> str:
             "</svg></div>"
         )
     more = len(report.findings) - len(shown)
-    note = (
-        f'<p class="soft">{more} less serious findings are not in this picture.</p>' if more else ""
-    )
+    note = f'<p class="soft">{more} more findings are in the list below.</p>' if more else ""
     return (
         '<section><h2>When it happened</h2><div class="card">'
         + "".join(rows)

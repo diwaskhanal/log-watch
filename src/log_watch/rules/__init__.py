@@ -32,7 +32,7 @@ def seconds(value: object, where: str) -> float:
     return float(int(match[1]) * _UNITS[match[2]])
 
 
-@dataclass(frozen=True)
+@dataclass(frozen=True, eq=False)  # compared by identity, which makes caching fast
 class Rule:
     id: str
     title: str

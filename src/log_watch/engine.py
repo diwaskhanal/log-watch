@@ -20,7 +20,6 @@ from log_watch.findings import Finding, Summary
 from log_watch.rules import ConfigError, Rule
 from log_watch.text import clean
 
-
 # "UNION/**/SELECT" is a common way to write SQL without spaces.
 _SQL_COMMENT = re.compile(r"/\*[^*]{0,40}\*/")
 
@@ -234,12 +233,18 @@ def _add_note(finding: Finding, note: str) -> None:
 def _find_pattern(rule: Rule, event: Event) -> str:
     for name in rule.fields:
         text = getattr(event, name)
-        if text:
-            text = decode(text)
-            for label, pattern in rule.patterns:
-                if pattern.search(text):
-                    return label
+        if text and text != "-":
+            # Pages and browser names repeat a lot, so remember answers for short texts.
+            label = _search(rule, text) if len(text) <= 500 else _search.__wrapped__(rule, text)
+            if label:
+                return label
     return ""
+
+
+@lru_cache(maxsize=20_000)
+def _search(rule: Rule, text: str) -> str:
+    text = decode(text)
+    return next((label for label, pattern in rule.patterns if pattern.search(text)), "")
 
 
 def _spike(rule: Rule, state: _State, event: Event) -> bool:

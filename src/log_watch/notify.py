@@ -7,6 +7,7 @@ environment variables and never printed.
 
 from __future__ import annotations
 
+import copy
 import json
 import os
 import queue
@@ -60,10 +61,9 @@ def message(alerts: list[Alert], config: AlertConfig, limit: int) -> str:
     for alert in alerts[:MAX_PER_MESSAGE]:
         finding = alert.finding
         state = "" if alert.is_new else " (still going on)"
-        lines = [
-            f"{finding.severity.upper()}: {for_message(finding.title)}{state}",
-            f"  {finding.key_type}: {for_message(finding.key, 80)}",
-        ]
+        lines = [f"  {finding.key_type}: {for_message(finding.key, 80)}{state}"]
+        if len(alerts) > 1:  # a single alert has this in its headline
+            lines.insert(0, f"{finding.severity.upper()}: {for_message(finding.title)}")
         lines += [f"  {label}: {for_message(text)}" for label, text in facts(finding)]
         if config.include_log_lines and finding.seen.evidence:
             lines.append(f"  Log: {for_message(finding.seen.evidence[-1].text)}")
@@ -232,6 +232,8 @@ class Notifier:
     def add(self, alert: Alert) -> None:
         if alert.finding.severity not in self._wanted:
             return
+        # Copy it: the engine keeps changing the finding while this thread sends it.
+        alert = copy.deepcopy(alert)
         try:
             self._queue.put_nowait(alert)
         except queue.Full:

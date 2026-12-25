@@ -188,3 +188,19 @@ def test_channels_need_settings(monkeypatch: pytest.MonkeyPatch) -> None:
         make_channels(AlertConfig())
     with pytest.raises(ConfigError, match="LOG_WATCH_WEBHOOK_URL"):
         make_channels(AlertConfig(webhook=WebhookConfig()))
+
+
+def test_an_alert_is_not_changed_while_it_waits() -> None:
+    class Slow:
+        name = "slow"
+        counts: list[int] = []  # noqa: RUF012
+
+        def send(self, batch: list[Alert]) -> None:
+            self.counts.append(batch[0].finding.seen.count)
+
+    alert = alerts()[0]
+    notifier = Notifier([Slow()], "low", print, collect_for=5)
+    notifier.add(alert)
+    alert.finding.seen.count = 999
+    notifier.close()
+    assert Slow.counts == [10]

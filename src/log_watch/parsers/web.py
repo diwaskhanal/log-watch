@@ -7,7 +7,8 @@ import re
 from log_watch.events import WEB_REQUEST, Event, Skip, clean_ip
 from log_watch.parsers.times import Clock
 
-_QUOTED = r'"((?:[^"\\]|\\.)*)"'
+# Text in quotes that may hold \" inside. Written this way because it is much faster.
+_QUOTED = r'"([^"\\]*(?:\\.[^"\\]*)*)"'
 _LINE = re.compile(
     r"^(?:[^\s:]+:\d+ )?(\S+) \S+ (.*?) ?"
     r"\[(\d\d/[A-Z][a-z]{2}/\d{4}:\d\d:\d\d:\d\d [+-]\d{4})\] "
