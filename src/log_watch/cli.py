@@ -1,0 +1,277 @@
+"""The command line: scan, follow, report and rules."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import signal
+import sys
+import time
+from collections.abc import Iterator
+from pathlib import Path
+from types import FrameType
+
+from log_watch import __version__
+from log_watch.config import Config, load_config
+from log_watch.engine import Alert, Engine
+from log_watch.notify import Notifier, make_channels
+from log_watch.output.html import render
+from log_watch.output.report import Report
+from log_watch.output.terminal import Terminal
+from log_watch.pipeline import Input, scan
+from log_watch.reader import Follower, iter_lines
+from log_watch.rules import SEVERITIES, ConfigError, Rule
+from log_watch.text import clean
+
+
+def warn(text: str) -> None:
+    print(f"log-watch: {text}", file=sys.stderr, flush=True)
+
+
+def _parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        prog="log-watch",
+        description="Reads server logs, spots suspicious activity and sends alerts. "
+        "It only watches and reports; it never blocks anything.",
+    )
+    parser.add_argument("--version", action="version", version=__version__)
+    commands = parser.add_subparsers(dest="command", required=True, metavar="COMMAND")
+
+    settings = argparse.ArgumentParser(add_help=False)
+    settings.add_argument("-c", "--config", metavar="FILE", help="settings file (TOML)")
+    settings.add_argument(
+        "--rules", action="append", default=[], metavar="FILE", help="extra rule file"
+    )
+
+    running = argparse.ArgumentParser(add_help=False)
+    running.add_argument(
+        "logs",
+        nargs="+",
+        metavar="LOG",
+        help="log file, or - for standard input. The type is found by itself; "
+        "to set it, write auth=FILE, web=FILE or odoo=FILE",
+    )
+    running.add_argument(
+        "--output", choices=("text", "json"), default="text", help="what to print (default: text)"
+    )
+    running.add_argument("--json", metavar="FILE", help="also save the result as JSON")
+    running.add_argument("--html", metavar="FILE", help="also save the result as a web page")
+    running.add_argument(
+        "--send-alerts",
+        action="store_true",
+        help="send alerts as set in the config file (off by default)",
+    )
+
+    command = commands.add_parser(
+        "scan", parents=[settings, running], help="read finished log files"
+    )
+    command.add_argument(
+        "--fail-on",
+        choices=SEVERITIES,
+        help="end with exit code 1 if there is a finding this serious",
+    )
+
+    command = commands.add_parser(
+        "follow", parents=[settings, running], help="watch live log files until stopped"
+    )
+    command.add_argument(
+        "--from-start", action="store_true", help="also read what is already in the files"
+    )
+    command.add_argument(
+        "--every",
+        type=float,
+        default=0.5,
+        metavar="SECONDS",
+        help="how often to look for new lines (default: 0.5)",
+    )
+
+    command = commands.add_parser("report", help="turn a saved JSON result into a web page")
+    command.add_argument("result", metavar="JSON", help="file made with --json")
+    command.add_argument("-o", "--html", metavar="FILE", help="web page to write")
+
+    command = commands.add_parser("rules", parents=[settings], help="list, explain and check rules")
+    command.add_argument("rule", nargs="?", metavar="ID", help="show one rule in full")
+    return parser
+
+
+def _make_engine(config: Config) -> Engine:
+    return Engine(
+        config.rules,
+        allow_ips=config.allow_ips,
+        allow_users=config.allow_users,
+        repeat_every=config.alerts.repeat_every,
+    )
+
+
+def _make_notifier(config: Config, wanted: bool) -> Notifier | None:
+    if not wanted:
+        return None
+    return Notifier(make_channels(config.alerts), config.alerts.min_severity, warn)
+
+
+def _save(report: Report, args: argparse.Namespace) -> None:
+    # Findings hold log text, so only the current user may read the files.
+    for name, make in ((args.json, report.to_json), (args.html, lambda: render(report))):
+        if name:
+            handle = os.open(name, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+            with os.fdopen(handle, "w", encoding="utf-8") as file:
+                file.write(make())
+
+
+def _scan(args: argparse.Namespace) -> int:
+    config = load_config(args.config, tuple(args.rules))
+    inputs = [Input(spec, config.zone) for spec in args.logs]
+    engine = _make_engine(config)
+    notifier = _make_notifier(config, args.send_alerts)
+    for alert in scan(inputs, engine):
+        if notifier and alert.is_new:  # a finished file has no "still going on"
+            notifier.add(alert)
+    report = Report([item.stats for item in inputs], engine.findings, engine.not_kept)
+    if args.output == "json":
+        sys.stdout.write(report.to_json())
+    else:
+        Terminal(sys.stdout).report(report)
+    _save(report, args)
+    if notifier:
+        notifier.close()
+    for item in inputs:
+        if item.stats.error:
+            warn(f"{item.stats.file}: {item.stats.error}")
+    if (notifier and notifier.failed) or any(item.stats.error for item in inputs):
+        return 2
+    if args.fail_on:
+        serious = SEVERITIES[SEVERITIES.index(args.fail_on) :]
+        return int(any(finding.severity in serious for finding in engine.findings))
+    return 0
+
+
+def _live_lines(inputs: list[Input], from_start: bool, every: float) -> Iterator[tuple[Input, str]]:
+    if inputs[0].path == "-":
+        for line in iter_lines(sys.stdin.buffer):
+            yield inputs[0], line
+        return
+    followers = []
+    for item in inputs:
+        if not Path(item.path).exists():
+            warn(f"{item.stats.file} does not exist yet; waiting for it")
+        # A file that appears later is new, so it is always read from its start.
+        followers.append((item, Follower(item.path, from_start=from_start)))
+    while True:
+        for item, follower in followers:
+            before = follower.rotations
+            try:
+                for line in follower.poll():
+                    yield item, line
+            except OSError as error:
+                if not item.stats.error:
+                    warn(f"{item.stats.file}: {clean(str(error))}; will keep trying")
+                item.stats.error = f"could not be read for a while: {clean(str(error))}"
+            if follower.rotations != before:
+                warn(f"{item.stats.file} was rotated; reading the new file")
+        time.sleep(every)
+
+
+def _stop(_signal: int, _frame: FrameType | None) -> None:
+    raise KeyboardInterrupt
+
+
+def _follow(args: argparse.Namespace) -> int:
+    config = load_config(args.config, tuple(args.rules))
+    if "-" in [spec.rpartition("=")[2] for spec in args.logs] and len(args.logs) > 1:
+        raise ConfigError("follow can read standard input (-) only on its own")
+    if not 0.05 <= args.every <= 3600:
+        raise ConfigError("--every must be between 0.05 and 3600 seconds")
+    inputs = [Input(spec, config.zone, live=True) for spec in args.logs]
+    engine = _make_engine(config)
+    notifier = _make_notifier(config, args.send_alerts)
+    terminal = Terminal(sys.stdout)
+    signal.signal(signal.SIGTERM, _stop)  # sent by "docker stop" and systemd
+
+    def tell(alert: Alert) -> None:
+        if args.output == "json":
+            print(json.dumps(alert.finding.to_dict() | {"new": alert.is_new}), flush=True)
+        else:
+            terminal.alert(alert)
+        if notifier:
+            notifier.add(alert)
+
+    warn(f"watching {len(inputs)} log(s) with {len(engine.active)} rules; press Ctrl+C to stop")
+    try:
+        for item, line in _live_lines(inputs, args.from_start, args.every):
+            event = item.event(line)
+            if event is not None:
+                for alert in engine.process(event):
+                    tell(alert)
+    except KeyboardInterrupt:
+        pass
+    report = Report([item.stats for item in inputs], engine.findings, engine.not_kept)
+    _save(report, args)
+    if notifier:
+        notifier.close()
+    Terminal(sys.stderr).report(report, details=False)
+    return 0
+
+
+def _report(args: argparse.Namespace) -> int:
+    try:
+        report = Report.from_json(Path(args.result).read_text(encoding="utf-8"))
+    except ValueError as error:
+        raise ConfigError(f"{args.result}: {error}") from error
+    if args.html:
+        args.json = None
+        _save(report, args)
+        warn(f"wrote {args.html}")
+    else:
+        Terminal(sys.stdout).report(report)
+    return 0
+
+
+def _describe(rule: Rule) -> Iterator[str]:
+    yield f"{rule.id} ({rule.severity}{'' if rule.enabled else ', turned off'})"
+    yield f"  {rule.title}. {rule.explain}"
+    yield f"  Check:     {rule.check}"
+    if rule.attack_id:
+        yield f"  ATT&CK:    {rule.attack_id} {rule.attack_name}"
+    yield f"  Looks at:  {rule.event} in {', '.join(rule.sources)}, grouped by {rule.group_by}"
+    if rule.type == "pattern":
+        for name, pattern in rule.patterns:
+            yield f"  Pattern:   {name}: {pattern.pattern}"
+    else:
+        what = f"different {rule.distinct} values" if rule.type == "distinct" else "events"
+        limit = f"  Limit:     {rule.threshold} {what} in {rule.window:g} seconds"
+        if rule.type == "sequence":
+            limit += f", then {rule.then}"
+        if rule.type == "spike":
+            limit += f", and {rule.factor:g} times the usual rate"
+        yield limit
+
+
+def _rules(args: argparse.Namespace) -> int:
+    rules = load_config(args.config, tuple(args.rules)).rules
+    if args.rule:
+        chosen = [rule for rule in rules if rule.id == args.rule]
+        if not chosen:
+            raise ConfigError(f"there is no rule {args.rule!r}")
+        print("\n".join(_describe(chosen[0])))
+        return 0
+    for rule in rules:
+        state = rule.severity if rule.enabled else "off"
+        print(f"{rule.id:<24} {state:<9} {rule.attack_id or '-':<10} {rule.title}")
+    return 0
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = _parser().parse_args(argv)
+    run = {"scan": _scan, "follow": _follow, "report": _report, "rules": _rules}[args.command]
+    try:
+        return run(args)
+    except ConfigError as error:
+        warn(str(error))
+    except BrokenPipeError:  # for example "log-watch scan ... | head"
+        os.dup2(os.open(os.devnull, os.O_WRONLY), sys.stdout.fileno())
+    except OSError as error:
+        warn(str(error))
+    except KeyboardInterrupt:
+        return 130
+    return 2
