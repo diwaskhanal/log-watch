@@ -1,0 +1,466 @@
+{
+ "seed": 1,
+ "attacks": [
+  {
+   "id": "brute-force-01",
+   "level": "clear",
+   "rule": "brute-force",
+   "source": "auth",
+   "key": "198.51.100.69",
+   "start": 1796096077.8045866,
+   "end": 1796096626.874014,
+   "note": "fast guessing on one account",
+   "also_ok": [],
+   "keys": [
+    "198.51.100.69"
+   ]
+  },
+  {
+   "id": "brute-force-02",
+   "level": "clear",
+   "rule": "brute-force",
+   "source": "odoo",
+   "key": "203.0.113.38",
+   "start": 1796098214.3519168,
+   "end": 1796098553.9694636,
+   "note": "fast guessing on one account",
+   "also_ok": [],
+   "keys": [
+    "203.0.113.38"
+   ]
+  },
+  {
+   "id": "password-spraying-03",
+   "level": "clear",
+   "rule": "password-spraying",
+   "source": "auth",
+   "key": "203.0.113.180",
+   "start": 1796129675.7173603,
+   "end": 1796130095.8382902,
+   "note": "one try on each of many names",
+   "also_ok": [
+    "brute-force",
+    "unknown-users"
+   ],
+   "keys": [
+    "203.0.113.180"
+   ]
+  },
+  {
+   "id": "password-spraying-04",
+   "level": "clear",
+   "rule": "password-spraying",
+   "source": "odoo",
+   "key": "203.0.113.157",
+   "start": 1796140125.9495785,
+   "end": 1796140353.0659416,
+   "note": "one try on each of many names",
+   "also_ok": [
+    "brute-force",
+    "unknown-users"
+   ],
+   "keys": [
+    "203.0.113.157"
+   ]
+  },
+  {
+   "id": "account-under-attack-05",
+   "level": "clear",
+   "rule": "account-under-attack",
+   "source": "auth",
+   "key": "ishan",
+   "start": 1796087635.7484229,
+   "end": 1796088111.6434429,
+   "note": "many addresses share the guessing",
+   "also_ok": [],
+   "keys": [
+    "ishan",
+    "203.0.113.138",
+    "198.51.100.33",
+    "198.51.100.131",
+    "198.51.100.61",
+    "198.51.100.254",
+    "203.0.113.136",
+    "198.51.100.231",
+    "198.51.100.242",
+    "203.0.113.80",
+    "198.51.100.195",
+    "203.0.113.150",
+    "198.51.100.108",
+    "198.51.100.49",
+    "198.51.100.250",
+    "198.51.100.15",
+    "203.0.113.204"
+   ]
+  },
+  {
+   "id": "success-after-failures-06",
+   "level": "clear",
+   "rule": "success-after-failures",
+   "source": "auth",
+   "key": "203.0.113.174",
+   "start": 1796144989.2134156,
+   "end": 1796145088.2457204,
+   "note": "guessing that worked",
+   "also_ok": [
+    "brute-force"
+   ],
+   "keys": [
+    "203.0.113.174"
+   ]
+  },
+  {
+   "id": "success-after-failures-07",
+   "level": "clear",
+   "rule": "success-after-failures",
+   "source": "odoo",
+   "key": "198.51.100.200",
+   "start": 1796153978.0364394,
+   "end": 1796154105.9859784,
+   "note": "guessing that worked",
+   "also_ok": [
+    "brute-force"
+   ],
+   "keys": [
+    "198.51.100.200"
+   ]
+  },
+  {
+   "id": "unknown-users-08",
+   "level": "clear",
+   "rule": "unknown-users",
+   "source": "auth",
+   "key": "198.51.100.222",
+   "start": 1796121519.788734,
+   "end": 1796121729.2100682,
+   "note": "common names that do not exist",
+   "also_ok": [
+    "brute-force"
+   ],
+   "keys": [
+    "198.51.100.222"
+   ]
+  },
+  {
+   "id": "path-scanning-09",
+   "level": "clear",
+   "rule": "path-scanning",
+   "source": "web",
+   "key": "203.0.113.58",
+   "start": 1796088339.0372803,
+   "end": 1796088446.8245947,
+   "note": "a fast search for hidden pages",
+   "also_ok": [],
+   "keys": [
+    "203.0.113.58"
+   ]
+  },
+  {
+   "id": "path-scanning-10",
+   "level": "clear",
+   "rule": "path-scanning",
+   "source": "web",
+   "key": "203.0.113.137",
+   "start": 1796111121.4299428,
+   "end": 1796111197.5808208,
+   "note": "a fast search for hidden pages",
+   "also_ok": [],
+   "keys": [
+    "203.0.113.137"
+   ]
+  },
+  {
+   "id": "sensitive-files-11",
+   "level": "clear",
+   "rule": "sensitive-files",
+   "source": "web",
+   "key": "203.0.113.139",
+   "start": 1796153250.0984683,
+   "end": 1796153250.0984683,
+   "note": "asks for a settings file",
+   "also_ok": [],
+   "keys": [
+    "203.0.113.139"
+   ]
+  },
+  {
+   "id": "sensitive-files-12",
+   "level": "clear",
+   "rule": "sensitive-files",
+   "source": "web",
+   "key": "198.51.100.2",
+   "start": 1796125718.7159834,
+   "end": 1796125718.7159834,
+   "note": "asks for the git folder",
+   "also_ok": [],
+   "keys": [
+    "198.51.100.2"
+   ]
+  },
+  {
+   "id": "injection-probe-13",
+   "level": "clear",
+   "rule": "injection-probe",
+   "source": "web",
+   "key": "203.0.113.103",
+   "start": 1796133317.4243488,
+   "end": 1796133317.4243488,
+   "note": "SQL injection",
+   "also_ok": [],
+   "keys": [
+    "203.0.113.103"
+   ]
+  },
+  {
+   "id": "injection-probe-14",
+   "level": "clear",
+   "rule": "injection-probe",
+   "source": "web",
+   "key": "198.51.100.229",
+   "start": 1796143283.4889076,
+   "end": 1796143283.4889076,
+   "note": "SQL injection",
+   "also_ok": [],
+   "keys": [
+    "198.51.100.229"
+   ]
+  },
+  {
+   "id": "injection-probe-15",
+   "level": "clear",
+   "rule": "injection-probe",
+   "source": "web",
+   "key": "198.51.100.137",
+   "start": 1796147340.8325882,
+   "end": 1796147340.8325882,
+   "note": "script injection",
+   "also_ok": [],
+   "keys": [
+    "198.51.100.137"
+   ]
+  },
+  {
+   "id": "injection-probe-16",
+   "level": "clear",
+   "rule": "injection-probe",
+   "source": "web",
+   "key": "203.0.113.116",
+   "start": 1796102458.8361745,
+   "end": 1796102458.8361745,
+   "note": "command injection",
+   "also_ok": [],
+   "keys": [
+    "203.0.113.116"
+   ]
+  },
+  {
+   "id": "injection-probe-17",
+   "level": "clear",
+   "rule": "injection-probe",
+   "source": "web",
+   "key": "203.0.113.251",
+   "start": 1796097621.5026562,
+   "end": 1796097621.5026562,
+   "note": "Log4Shell text in the browser name",
+   "also_ok": [],
+   "keys": [
+    "203.0.113.251"
+   ]
+  },
+  {
+   "id": "path-traversal-18",
+   "level": "clear",
+   "rule": "path-traversal",
+   "source": "web",
+   "key": "198.51.100.118",
+   "start": 1796114021.0680375,
+   "end": 1796114021.0680375,
+   "note": "plain",
+   "also_ok": [],
+   "keys": [
+    "198.51.100.118"
+   ]
+  },
+  {
+   "id": "path-traversal-19",
+   "level": "clear",
+   "rule": "path-traversal",
+   "source": "web",
+   "key": "203.0.113.49",
+   "start": 1796151972.0021696,
+   "end": 1796151972.0021696,
+   "note": "encoded twice",
+   "also_ok": [],
+   "keys": [
+    "203.0.113.49"
+   ]
+  },
+  {
+   "id": "web-error-spike-20",
+   "level": "clear",
+   "rule": "web-error-spike",
+   "source": "web",
+   "key": "web",
+   "start": 1796087319.128267,
+   "end": 1796087472.013552,
+   "note": "the application stops answering",
+   "also_ok": [],
+   "keys": [
+    "web"
+   ]
+  },
+  {
+   "id": "app-error-spike-21",
+   "level": "clear",
+   "rule": "app-error-spike",
+   "source": "odoo",
+   "key": "odoo",
+   "start": 1796122592.0389316,
+   "end": 1796122720.944375,
+   "note": "a fault after an update",
+   "also_ok": [],
+   "keys": [
+    "odoo"
+   ]
+  },
+  {
+   "id": "brute-force-22",
+   "level": "hard",
+   "rule": "brute-force",
+   "source": "auth",
+   "key": "198.51.100.53",
+   "start": 1796095565.7560232,
+   "end": 1796114645.9019713,
+   "note": "one try every 5 to 12 minutes",
+   "also_ok": [],
+   "keys": [
+    "198.51.100.53"
+   ]
+  },
+  {
+   "id": "brute-force-23",
+   "level": "hard",
+   "rule": "brute-force",
+   "source": "auth",
+   "key": "203.0.113.208",
+   "start": 1796089689.3985918,
+   "end": 1796089969.727247,
+   "note": "close to the limit: 8 to 14 tries",
+   "also_ok": [],
+   "keys": [
+    "203.0.113.208"
+   ]
+  },
+  {
+   "id": "password-spraying-24",
+   "level": "hard",
+   "rule": "password-spraying",
+   "source": "odoo",
+   "key": "198.51.100.163",
+   "start": 1796116072.0143232,
+   "end": 1796116393.2278788,
+   "note": "only 4 to 7 accounts",
+   "also_ok": [],
+   "keys": [
+    "198.51.100.163"
+   ]
+  },
+  {
+   "id": "success-after-failures-25",
+   "level": "hard",
+   "rule": "success-after-failures",
+   "source": "auth",
+   "key": "198.51.100.16",
+   "start": 1796154994.3005857,
+   "end": 1796155028.762818,
+   "note": "worked after 3 to 6 tries",
+   "also_ok": [],
+   "keys": [
+    "198.51.100.16"
+   ]
+  },
+  {
+   "id": "path-scanning-26",
+   "level": "hard",
+   "rule": "path-scanning",
+   "source": "web",
+   "key": "198.51.100.12",
+   "start": 1796143117.0385876,
+   "end": 1796144460.096301,
+   "note": "one page every 5 to 30 seconds",
+   "also_ok": [],
+   "keys": [
+    "198.51.100.12"
+   ]
+  },
+  {
+   "id": "injection-probe-27",
+   "level": "hard",
+   "rule": "injection-probe",
+   "source": "web",
+   "key": "198.51.100.14",
+   "start": 1796130207.806234,
+   "end": 1796130207.806234,
+   "note": "SQL injection with comments instead of spaces",
+   "also_ok": [],
+   "keys": [
+    "198.51.100.14"
+   ]
+  },
+  {
+   "id": "injection-probe-28",
+   "level": "hard",
+   "rule": "injection-probe",
+   "source": "web",
+   "key": "203.0.113.79",
+   "start": 1796097835.3178823,
+   "end": 1796097835.3178823,
+   "note": "SQL injection without the word OR",
+   "also_ok": [],
+   "keys": [
+    "203.0.113.79"
+   ]
+  },
+  {
+   "id": "path-traversal-29",
+   "level": "hard",
+   "rule": "path-traversal",
+   "source": "web",
+   "key": "203.0.113.24",
+   "start": 1796118839.5767004,
+   "end": 1796118839.5767004,
+   "note": "encoded three times",
+   "also_ok": [],
+   "keys": [
+    "203.0.113.24"
+   ]
+  }
+ ],
+ "tricky_normal": [
+  {
+   "id": "tricky-01",
+   "key": "192.0.2.208",
+   "note": "a person who forgot a password, 3 to 7 wrong tries"
+  },
+  {
+   "id": "tricky-02",
+   "key": "192.0.2.5",
+   "note": "a whole office behind one address in the morning"
+  },
+  {
+   "id": "tricky-03",
+   "key": "192.0.2.6",
+   "note": "a script that still uses an old password"
+  },
+  {
+   "id": "tricky-04",
+   "key": "192.0.2.7",
+   "note": "a search engine following dead links"
+  },
+  {
+   "id": "tricky-05",
+   "key": "192.0.2.8",
+   "note": "a search that holds the words 'union select'"
+  }
+ ]
+}

@@ -204,7 +204,7 @@ def spraying(world: World, source: str) -> None:
     times = world.times(world.moment(), count, 5, 30)
     for ts, user in zip(times, names, strict=True):
         _logins(world, source)(ts, user, ip, False)
-    world.attack("clear", "password-spraying", source, ip, times, "one try on each of many accounts",
+    world.attack("clear", "password-spraying", source, ip, times, "one try on each of many names",
                  ("brute-force", "unknown-users"))  # fmt: skip
 
 

@@ -1,0 +1,15 @@
+# An extra rule: password guessing that is too slow for the built-in rule.
+[[rule]]
+id = "slow-brute-force"
+title = "Slow password guessing from one address"
+severity = "medium"
+type = "count"
+event = "login_failed"
+group_by = "ip"
+threshold = 25
+window = "6h"
+quiet = "6h"
+attack_id = "T1110.001"
+attack_name = "Brute Force: Password Guessing"
+explain = "One address failed to log in many times over several hours. Going slowly is a way to stay below normal limits."
+check = "See if any login from this address worked."

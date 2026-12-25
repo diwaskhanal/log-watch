@@ -1,0 +1,648 @@
+2026-12-01T01:00:44.622223+00:00 server1 CRON[6413]: pam_unix(cron:session): session opened for user root
+2026-12-01T01:10:01.991392+00:00 server1 CRON[43082]: pam_unix(cron:session): session opened for user root
+2026-12-01T01:10:18.771599+00:00 server1 CRON[2171]: pam_unix(cron:session): session opened for user root
+2026-12-01T01:13:41.509346+00:00 server1 sshd[85630]: Accepted password for gita from 192.0.2.15 port 52998 ssh2
+2026-12-01T01:13:55.748423+00:00 server1 sshd[11943]: Failed password for ishan from 203.0.113.138 port 48975 ssh2
+2026-12-01T01:14:00.854742+00:00 server1 sshd[95662]: Failed password for ishan from 198.51.100.33 port 53032 ssh2
+2026-12-01T01:14:10.513726+00:00 server1 sshd[62456]: Failed password for ishan from 198.51.100.131 port 24732 ssh2
+2026-12-01T01:14:19.756082+00:00 server1 sshd[24971]: Failed password for ishan from 198.51.100.61 port 37035 ssh2
+2026-12-01T01:14:32.370508+00:00 server1 sshd[94106]: Failed password for ishan from 198.51.100.254 port 54574 ssh2
+2026-12-01T01:14:55.066037+00:00 server1 sshd[23620]: Failed password for ishan from 203.0.113.136 port 61349 ssh2
+2026-12-01T01:15:13.121374+00:00 server1 sshd[55565]: Failed password for ishan from 198.51.100.231 port 35872 ssh2
+2026-12-01T01:15:32.980283+00:00 server1 sshd[49367]: Failed password for ishan from 198.51.100.242 port 39810 ssh2
+2026-12-01T01:15:51.879940+00:00 server1 sshd[12420]: Failed password for ishan from 203.0.113.80 port 52155 ssh2
+2026-12-01T01:16:12.445126+00:00 server1 sshd[40915]: Failed password for ishan from 198.51.100.195 port 64985 ssh2
+2026-12-01T01:16:30.401428+00:00 server1 sshd[21551]: Failed password for ishan from 203.0.113.150 port 2499 ssh2
+2026-12-01T01:16:42.715820+00:00 server1 sshd[34931]: Failed password for ishan from 198.51.100.108 port 42324 ssh2
+2026-12-01T01:16:56.561196+00:00 server1 sshd[63891]: Failed password for ishan from 198.51.100.49 port 5872 ssh2
+2026-12-01T01:16:58.194199+00:00 server1 CRON[17973]: pam_unix(cron:session): session opened for user root
+2026-12-01T01:17:05.195339+00:00 server1 sshd[85155]: Failed password for ishan from 198.51.100.250 port 23002 ssh2
+2026-12-01T01:17:19.542888+00:00 server1 sshd[71939]: Failed password for ishan from 198.51.100.15 port 38313 ssh2
+2026-12-01T01:17:44.404765+00:00 server1 sshd[24515]: Failed password for ishan from 203.0.113.204 port 35119 ssh2
+2026-12-01T01:17:51.837691+00:00 server1 sshd[16366]: Failed password for ishan from 203.0.113.138 port 11574 ssh2
+2026-12-01T01:18:13.392346+00:00 server1 sshd[65645]: Failed password for ishan from 198.51.100.33 port 44153 ssh2
+2026-12-01T01:18:33.767544+00:00 server1 sshd[56542]: Failed password for ishan from 198.51.100.131 port 32263 ssh2
+2026-12-01T01:18:55.395092+00:00 server1 sshd[91767]: Failed password for ishan from 198.51.100.61 port 6908 ssh2
+2026-12-01T01:19:04.717527+00:00 server1 sshd[55175]: Failed password for ishan from 198.51.100.254 port 35043 ssh2
+2026-12-01T01:19:21.807753+00:00 server1 sshd[41471]: Failed password for ishan from 203.0.113.136 port 15072 ssh2
+2026-12-01T01:19:30.365755+00:00 server1 sshd[47725]: Failed password for ishan from 198.51.100.231 port 38052 ssh2
+2026-12-01T01:19:44.262703+00:00 server1 sshd[96960]: Failed password for ishan from 198.51.100.242 port 20325 ssh2
+2026-12-01T01:19:59.878519+00:00 server1 CRON[99700]: pam_unix(cron:session): session opened for user root
+2026-12-01T01:20:01.377018+00:00 server1 sshd[36284]: Failed password for ishan from 203.0.113.80 port 29733 ssh2
+2026-12-01T01:20:12.147193+00:00 server1 sshd[87219]: Failed password for ishan from 198.51.100.195 port 59572 ssh2
+2026-12-01T01:20:34.812923+00:00 server1 sshd[53533]: Failed password for ishan from 203.0.113.150 port 19053 ssh2
+2026-12-01T01:20:59.556984+00:00 server1 sshd[75971]: Failed password for ishan from 198.51.100.108 port 29840 ssh2
+2026-12-01T01:21:08.852756+00:00 server1 sshd[18266]: Failed password for ishan from 198.51.100.49 port 14964 ssh2
+2026-12-01T01:21:22.392574+00:00 server1 sshd[42116]: Failed password for ishan from 198.51.100.250 port 39045 ssh2
+2026-12-01T01:21:41.144275+00:00 server1 sshd[18915]: Failed password for ishan from 198.51.100.15 port 55913 ssh2
+2026-12-01T01:21:51.643443+00:00 server1 sshd[8182]: Failed password for ishan from 203.0.113.204 port 26873 ssh2
+2026-12-01T01:29:11.670435+00:00 server1 CRON[3607]: pam_unix(cron:session): session opened for user root
+2026-12-01T01:46:59.003434+00:00 server1 CRON[42250]: pam_unix(cron:session): session opened for user root
+2026-12-01T01:47:30.726237+00:00 server1 CRON[22890]: pam_unix(cron:session): session opened for user root
+2026-12-01T01:48:09.398592+00:00 server1 sshd[74161]: Failed password for root from 203.0.113.208 port 46824 ssh2
+2026-12-01T01:48:33.979667+00:00 server1 sshd[90216]: Failed password for root from 203.0.113.208 port 3817 ssh2
+2026-12-01T01:48:50.359695+00:00 server1 sshd[55935]: Failed password for root from 203.0.113.208 port 30953 ssh2
+2026-12-01T01:49:22.898181+00:00 server1 sshd[56436]: Failed password for root from 203.0.113.208 port 65467 ssh2
+2026-12-01T01:49:51.053878+00:00 server1 sshd[47835]: Failed password for root from 203.0.113.208 port 31571 ssh2
+2026-12-01T01:50:05.348990+00:00 server1 sshd[94983]: Failed password for root from 203.0.113.208 port 48433 ssh2
+2026-12-01T01:50:16.240190+00:00 server1 sshd[86854]: Failed password for root from 203.0.113.208 port 55857 ssh2
+2026-12-01T01:50:33.002777+00:00 server1 sshd[91514]: Failed password for ishan from 192.0.2.17 port 46636 ssh2
+2026-12-01T01:50:47.276033+00:00 server1 sshd[16634]: Failed password for ishan from 192.0.2.17 port 36464 ssh2
+2026-12-01T01:50:52.165740+00:00 server1 sshd[15945]: Failed password for root from 203.0.113.208 port 23719 ssh2
+2026-12-01T01:51:04.425871+00:00 server1 sshd[98792]: Accepted password for ishan from 192.0.2.17 port 34610 ssh2
+2026-12-01T01:51:07.334332+00:00 server1 sshd[12155]: Failed password for root from 203.0.113.208 port 53631 ssh2
+2026-12-01T01:51:07.736763+00:00 server1 CRON[93181]: pam_unix(cron:session): session opened for user root
+2026-12-01T01:51:21.126535+00:00 server1 sshd[19492]: Failed password for root from 203.0.113.208 port 61075 ssh2
+2026-12-01T01:51:46.145850+00:00 server1 sshd[7469]: Failed password for root from 203.0.113.208 port 40863 ssh2
+2026-12-01T01:52:11.822257+00:00 server1 sshd[66786]: Failed password for root from 203.0.113.208 port 50924 ssh2
+2026-12-01T01:52:32.261216+00:00 server1 sshd[60758]: Failed password for root from 203.0.113.208 port 51785 ssh2
+2026-12-01T01:52:49.727247+00:00 server1 sshd[1033]: Failed password for root from 203.0.113.208 port 51914 ssh2
+2026-12-01T01:54:54.241163+00:00 server1 sshd[36639]: Accepted password for kiran from 192.0.2.18 port 24133 ssh2
+2026-12-01T02:05:15.965741+00:00 server1 CRON[6693]: pam_unix(cron:session): session opened for user root
+2026-12-01T02:05:36.075033+00:00 server1 CRON[42266]: pam_unix(cron:session): session opened for user root
+2026-12-01T02:10:35.960399+00:00 server1 CRON[89116]: pam_unix(cron:session): session opened for user root
+2026-12-01T02:11:58.248310+00:00 server1 sshd[40667]: Accepted password for hari from 192.0.2.16 port 43763 ssh2
+2026-12-01T02:15:49.917636+00:00 server1 sshd[74334]: Accepted password for maya from 192.0.2.19 port 46771 ssh2
+2026-12-01T02:32:34.971146+00:00 server1 CRON[78798]: pam_unix(cron:session): session opened for user root
+2026-12-01T02:33:27.066710+00:00 server1 CRON[32516]: pam_unix(cron:session): session opened for user root
+2026-12-01T02:34:39.483083+00:00 server1 CRON[42247]: pam_unix(cron:session): session opened for user root
+2026-12-01T02:37:29.559231+00:00 server1 sshd[7422]: Accepted password for bikash from 192.0.2.11 port 35733 ssh2
+2026-12-01T02:41:48.264713+00:00 server1 sshd[79090]: Failed password for asha from 192.0.2.6 port 31871 ssh2
+2026-12-01T02:42:18.902325+00:00 server1 sshd[19720]: Failed password for asha from 192.0.2.6 port 34924 ssh2
+2026-12-01T02:43:17.524186+00:00 server1 sshd[51139]: Failed password for asha from 192.0.2.6 port 51333 ssh2
+2026-12-01T02:43:48.182637+00:00 server1 sshd[25988]: Failed password for asha from 192.0.2.6 port 49230 ssh2
+2026-12-01T02:44:02.269371+00:00 server1 CRON[11012]: pam_unix(cron:session): session opened for user root
+2026-12-01T02:44:14.134844+00:00 server1 sshd[75335]: Failed password for asha from 192.0.2.6 port 41326 ssh2
+2026-12-01T02:44:50.772260+00:00 server1 sshd[16681]: Failed password for asha from 192.0.2.6 port 50735 ssh2
+2026-12-01T02:45:11.126382+00:00 server1 CRON[93778]: pam_unix(cron:session): session opened for user root
+2026-12-01T02:45:30.796441+00:00 server1 sshd[66169]: Failed password for asha from 192.0.2.6 port 34118 ssh2
+2026-12-01T02:46:09.498104+00:00 server1 sshd[98981]: Failed password for asha from 192.0.2.6 port 30028 ssh2
+2026-12-01T02:46:34.237556+00:00 server1 sshd[1001]: Failed password for asha from 192.0.2.6 port 16393 ssh2
+2026-12-01T02:46:55.670032+00:00 server1 sshd[78537]: Failed password for asha from 192.0.2.6 port 62909 ssh2
+2026-12-01T02:47:16.935332+00:00 server1 sshd[81197]: Failed password for asha from 192.0.2.6 port 59983 ssh2
+2026-12-01T02:47:46.920659+00:00 server1 sshd[46647]: Failed password for asha from 192.0.2.6 port 28592 ssh2
+2026-12-01T02:48:18.097799+00:00 server1 sshd[31807]: Failed password for asha from 192.0.2.6 port 10658 ssh2
+2026-12-01T02:48:41.853914+00:00 server1 sshd[35932]: Failed password for asha from 192.0.2.6 port 3170 ssh2
+2026-12-01T02:49:03.329871+00:00 server1 sshd[1273]: Failed password for asha from 192.0.2.6 port 11899 ssh2
+2026-12-01T02:49:42.604206+00:00 server1 sshd[72138]: Failed password for asha from 192.0.2.6 port 42510 ssh2
+2026-12-01T02:49:51.772499+00:00 server1 sshd[67460]: Accepted password for hari from 192.0.2.16 port 45716 ssh2
+2026-12-01T02:50:09.668877+00:00 server1 sshd[91022]: Failed password for asha from 192.0.2.6 port 9723 ssh2
+2026-12-01T02:51:01.460655+00:00 server1 sshd[52359]: Failed password for asha from 192.0.2.6 port 65124 ssh2
+2026-12-01T02:51:54.080261+00:00 server1 sshd[15374]: Failed password for asha from 192.0.2.6 port 4615 ssh2
+2026-12-01T02:52:26.362416+00:00 server1 sshd[40273]: Failed password for asha from 192.0.2.6 port 54387 ssh2
+2026-12-01T02:53:16.721521+00:00 server1 sshd[78108]: Failed password for asha from 192.0.2.6 port 63915 ssh2
+2026-12-01T02:54:14.760990+00:00 server1 sshd[51874]: Failed password for asha from 192.0.2.6 port 44707 ssh2
+2026-12-01T02:54:43.947425+00:00 server1 sshd[89722]: Failed password for asha from 192.0.2.6 port 31040 ssh2
+2026-12-01T02:55:35.121954+00:00 server1 sshd[40868]: Failed password for asha from 192.0.2.6 port 15873 ssh2
+2026-12-01T02:56:09.266417+00:00 server1 sshd[49676]: Failed password for asha from 192.0.2.6 port 23013 ssh2
+2026-12-01T02:56:42.614943+00:00 server1 sshd[84371]: Failed password for asha from 192.0.2.6 port 41441 ssh2
+2026-12-01T02:57:42.267980+00:00 server1 sshd[74250]: Failed password for asha from 192.0.2.6 port 47196 ssh2
+2026-12-01T02:58:02.657253+00:00 server1 sshd[56969]: Failed password for asha from 192.0.2.6 port 41123 ssh2
+2026-12-01T02:59:00.610708+00:00 server1 sshd[65570]: Failed password for asha from 192.0.2.6 port 63217 ssh2
+2026-12-01T02:59:36.421289+00:00 server1 sshd[29719]: Failed password for asha from 192.0.2.6 port 44642 ssh2
+2026-12-01T03:05:37.054571+00:00 server1 CRON[44889]: pam_unix(cron:session): session opened for user root
+2026-12-01T03:07:09.744519+00:00 server1 CRON[44421]: pam_unix(cron:session): session opened for user root
+2026-12-01T03:15:56.239391+00:00 server1 CRON[42476]: pam_unix(cron:session): session opened for user root
+2026-12-01T03:18:26.056756+00:00 server1 CRON[32433]: pam_unix(cron:session): session opened for user root
+2026-12-01T03:21:23.234893+00:00 server1 CRON[84942]: pam_unix(cron:session): session opened for user root
+2026-12-01T03:21:46.339697+00:00 server1 CRON[57954]: pam_unix(cron:session): session opened for user root
+2026-12-01T03:23:01.353596+00:00 server1 CRON[76111]: pam_unix(cron:session): session opened for user root
+2026-12-01T03:26:05.756023+00:00 server1 sshd[78900]: Failed password for root from 198.51.100.53 port 12090 ssh2
+2026-12-01T03:31:43.015119+00:00 server1 CRON[64899]: pam_unix(cron:session): session opened for user root
+2026-12-01T03:33:04.051559+00:00 server1 CRON[77286]: pam_unix(cron:session): session opened for user root
+2026-12-01T03:34:37.804587+00:00 server1 sshd[63033]: Failed password for root from 198.51.100.69 port 22407 ssh2
+2026-12-01T03:34:42.002975+00:00 server1 sshd[10509]: Failed password for root from 198.51.100.69 port 42999 ssh2
+2026-12-01T03:34:44.269739+00:00 server1 sshd[54726]: Failed password for root from 198.51.100.69 port 48464 ssh2
+2026-12-01T03:34:46.541641+00:00 server1 sshd[60333]: Failed password for root from 198.51.100.69 port 18931 ssh2
+2026-12-01T03:34:48.594702+00:00 server1 sshd[96670]: Failed password for root from 198.51.100.53 port 20046 ssh2
+2026-12-01T03:34:52.458804+00:00 server1 sshd[12225]: Failed password for root from 198.51.100.69 port 28631 ssh2
+2026-12-01T03:34:56.273113+00:00 server1 sshd[93311]: Failed password for root from 198.51.100.69 port 25759 ssh2
+2026-12-01T03:35:00.752239+00:00 server1 sshd[96498]: Failed password for root from 198.51.100.69 port 31830 ssh2
+2026-12-01T03:35:03.168266+00:00 server1 sshd[83970]: Failed password for root from 198.51.100.69 port 53576 ssh2
+2026-12-01T03:35:05.914022+00:00 server1 sshd[73995]: Failed password for root from 198.51.100.69 port 31478 ssh2
+2026-12-01T03:35:08.353450+00:00 server1 sshd[68100]: Failed password for root from 198.51.100.69 port 62777 ssh2
+2026-12-01T03:35:11.525147+00:00 server1 sshd[75057]: Failed password for root from 198.51.100.69 port 56557 ssh2
+2026-12-01T03:35:12.590254+00:00 server1 sshd[99407]: Failed password for root from 198.51.100.69 port 25775 ssh2
+2026-12-01T03:35:13.926958+00:00 server1 sshd[1764]: Failed password for root from 198.51.100.69 port 63420 ssh2
+2026-12-01T03:35:17.967729+00:00 server1 sshd[90041]: Failed password for root from 198.51.100.69 port 49271 ssh2
+2026-12-01T03:35:20.754078+00:00 server1 sshd[91890]: Failed password for root from 198.51.100.69 port 2608 ssh2
+2026-12-01T03:35:24.698340+00:00 server1 sshd[59967]: Failed password for root from 198.51.100.69 port 39916 ssh2
+2026-12-01T03:35:27.929355+00:00 server1 sshd[77006]: Failed password for root from 198.51.100.69 port 34361 ssh2
+2026-12-01T03:35:31.867945+00:00 server1 sshd[67846]: Failed password for root from 198.51.100.69 port 1222 ssh2
+2026-12-01T03:35:32.851063+00:00 server1 sshd[33990]: Failed password for root from 198.51.100.69 port 35162 ssh2
+2026-12-01T03:35:38.620011+00:00 server1 sshd[20527]: Failed password for root from 198.51.100.69 port 12002 ssh2
+2026-12-01T03:35:42.513094+00:00 server1 sshd[49811]: Failed password for root from 198.51.100.69 port 2101 ssh2
+2026-12-01T03:35:43.710633+00:00 server1 sshd[51013]: Failed password for root from 198.51.100.69 port 55579 ssh2
+2026-12-01T03:35:47.545613+00:00 server1 sshd[82860]: Failed password for root from 198.51.100.69 port 42801 ssh2
+2026-12-01T03:35:48.773698+00:00 server1 sshd[13608]: Failed password for root from 198.51.100.69 port 3194 ssh2
+2026-12-01T03:35:52.624294+00:00 server1 sshd[90632]: Failed password for root from 198.51.100.69 port 7051 ssh2
+2026-12-01T03:35:53.421011+00:00 server1 sshd[21303]: Failed password for root from 198.51.100.69 port 48624 ssh2
+2026-12-01T03:35:59.099840+00:00 server1 sshd[3223]: Failed password for root from 198.51.100.69 port 32698 ssh2
+2026-12-01T03:35:59.812061+00:00 server1 sshd[29938]: Failed password for root from 198.51.100.69 port 37103 ssh2
+2026-12-01T03:36:03.374912+00:00 server1 sshd[14028]: Failed password for root from 198.51.100.69 port 23952 ssh2
+2026-12-01T03:36:04.162789+00:00 server1 sshd[95590]: Failed password for root from 198.51.100.69 port 42741 ssh2
+2026-12-01T03:36:04.758287+00:00 server1 sshd[20961]: Failed password for root from 198.51.100.69 port 60544 ssh2
+2026-12-01T03:36:05.339193+00:00 server1 sshd[44201]: Failed password for root from 198.51.100.69 port 2828 ssh2
+2026-12-01T03:36:06.899111+00:00 server1 sshd[96731]: Accepted password for ishan from 192.0.2.17 port 23264 ssh2
+2026-12-01T03:36:08.641336+00:00 server1 sshd[22902]: Failed password for root from 198.51.100.69 port 63735 ssh2
+2026-12-01T03:36:09.470826+00:00 server1 sshd[57151]: Failed password for root from 198.51.100.69 port 35778 ssh2
+2026-12-01T03:36:15.306530+00:00 server1 sshd[66663]: Failed password for root from 198.51.100.69 port 45056 ssh2
+2026-12-01T03:36:19.568751+00:00 server1 sshd[98072]: Failed password for root from 198.51.100.69 port 34650 ssh2
+2026-12-01T03:36:20.970197+00:00 server1 sshd[50465]: Failed password for root from 198.51.100.69 port 49187 ssh2
+2026-12-01T03:36:26.449891+00:00 server1 sshd[66314]: Failed password for root from 198.51.100.69 port 61784 ssh2
+2026-12-01T03:36:29.881046+00:00 server1 sshd[77125]: Failed password for root from 198.51.100.69 port 2351 ssh2
+2026-12-01T03:36:30.572224+00:00 server1 sshd[91595]: Failed password for root from 198.51.100.69 port 61751 ssh2
+2026-12-01T03:36:32.320225+00:00 server1 sshd[63729]: Failed password for root from 198.51.100.69 port 35297 ssh2
+2026-12-01T03:36:34.510399+00:00 server1 sshd[29536]: Failed password for root from 198.51.100.69 port 33961 ssh2
+2026-12-01T03:36:40.343386+00:00 server1 sshd[78021]: Failed password for root from 198.51.100.69 port 24241 ssh2
+2026-12-01T03:36:45.299240+00:00 server1 sshd[9489]: Failed password for root from 198.51.100.69 port 20049 ssh2
+2026-12-01T03:36:47.002927+00:00 server1 sshd[97187]: Failed password for root from 198.51.100.69 port 42775 ssh2
+2026-12-01T03:36:48.075815+00:00 server1 sshd[45392]: Failed password for root from 198.51.100.69 port 62633 ssh2
+2026-12-01T03:36:49.520555+00:00 server1 sshd[49912]: Failed password for root from 198.51.100.69 port 61109 ssh2
+2026-12-01T03:36:52.721882+00:00 server1 sshd[93794]: Failed password for root from 198.51.100.69 port 40696 ssh2
+2026-12-01T03:36:58.172066+00:00 server1 sshd[88700]: Failed password for root from 198.51.100.69 port 25936 ssh2
+2026-12-01T03:37:01.965045+00:00 server1 sshd[83879]: Failed password for root from 198.51.100.69 port 1347 ssh2
+2026-12-01T03:37:07.142157+00:00 server1 sshd[78257]: Failed password for root from 198.51.100.69 port 18701 ssh2
+2026-12-01T03:37:10.284213+00:00 server1 sshd[29160]: Failed password for root from 198.51.100.69 port 7221 ssh2
+2026-12-01T03:37:16.230196+00:00 server1 sshd[52055]: Failed password for root from 198.51.100.69 port 2180 ssh2
+2026-12-01T03:37:20.655215+00:00 server1 sshd[21831]: Failed password for root from 198.51.100.69 port 25980 ssh2
+2026-12-01T03:37:25.262774+00:00 server1 sshd[66708]: Failed password for root from 198.51.100.69 port 34020 ssh2
+2026-12-01T03:37:28.167792+00:00 server1 sshd[95773]: Failed password for root from 198.51.100.69 port 44901 ssh2
+2026-12-01T03:37:32.733002+00:00 server1 sshd[2881]: Failed password for root from 198.51.100.69 port 6312 ssh2
+2026-12-01T03:37:33.769068+00:00 server1 sshd[21819]: Failed password for root from 198.51.100.69 port 39130 ssh2
+2026-12-01T03:37:38.664463+00:00 server1 sshd[32099]: Failed password for root from 198.51.100.69 port 48466 ssh2
+2026-12-01T03:37:44.484047+00:00 server1 sshd[47190]: Failed password for root from 198.51.100.69 port 18489 ssh2
+2026-12-01T03:37:48.792276+00:00 server1 sshd[29949]: Failed password for root from 198.51.100.69 port 60369 ssh2
+2026-12-01T03:37:53.740855+00:00 server1 sshd[93161]: Failed password for root from 198.51.100.69 port 62621 ssh2
+2026-12-01T03:37:59.175739+00:00 server1 sshd[22063]: Failed password for root from 198.51.100.69 port 55068 ssh2
+2026-12-01T03:38:02.249990+00:00 server1 sshd[69095]: Failed password for root from 198.51.100.69 port 32740 ssh2
+2026-12-01T03:38:06.567367+00:00 server1 sshd[62740]: Failed password for root from 198.51.100.69 port 35919 ssh2
+2026-12-01T03:38:10.103613+00:00 server1 sshd[43965]: Failed password for root from 198.51.100.69 port 46729 ssh2
+2026-12-01T03:38:15.121581+00:00 server1 sshd[3681]: Failed password for root from 198.51.100.69 port 56566 ssh2
+2026-12-01T03:38:20.229866+00:00 server1 sshd[66569]: Failed password for root from 198.51.100.69 port 21560 ssh2
+2026-12-01T03:38:26.227371+00:00 server1 sshd[74360]: Failed password for root from 198.51.100.69 port 8108 ssh2
+2026-12-01T03:38:29.412036+00:00 server1 sshd[61078]: Failed password for root from 198.51.100.69 port 5160 ssh2
+2026-12-01T03:38:31.474791+00:00 server1 sshd[80279]: Failed password for root from 198.51.100.69 port 54957 ssh2
+2026-12-01T03:38:36.213953+00:00 server1 sshd[70881]: Failed password for root from 198.51.100.69 port 12905 ssh2
+2026-12-01T03:38:37.551465+00:00 server1 sshd[76306]: Failed password for root from 198.51.100.69 port 53988 ssh2
+2026-12-01T03:38:38.034171+00:00 server1 CRON[36430]: pam_unix(cron:session): session opened for user root
+2026-12-01T03:38:41.632492+00:00 server1 sshd[15011]: Failed password for root from 198.51.100.69 port 39358 ssh2
+2026-12-01T03:38:44.406111+00:00 server1 sshd[38062]: Failed password for root from 198.51.100.69 port 39689 ssh2
+2026-12-01T03:38:45.408824+00:00 server1 sshd[46743]: Failed password for root from 198.51.100.69 port 28350 ssh2
+2026-12-01T03:38:50.891825+00:00 server1 sshd[46842]: Failed password for root from 198.51.100.69 port 34023 ssh2
+2026-12-01T03:38:51.137264+00:00 server1 CRON[93813]: pam_unix(cron:session): session opened for user root
+2026-12-01T03:38:55.461591+00:00 server1 sshd[21144]: Failed password for root from 198.51.100.69 port 61326 ssh2
+2026-12-01T03:38:56.249352+00:00 server1 sshd[40265]: Failed password for root from 198.51.100.69 port 38269 ssh2
+2026-12-01T03:38:58.662632+00:00 server1 sshd[12037]: Failed password for root from 198.51.100.69 port 9100 ssh2
+2026-12-01T03:38:59.421745+00:00 server1 sshd[52712]: Failed password for root from 198.51.100.69 port 61329 ssh2
+2026-12-01T03:39:01.113954+00:00 server1 sshd[40020]: Failed password for root from 198.51.100.69 port 39849 ssh2
+2026-12-01T03:39:06.463607+00:00 server1 CRON[73099]: pam_unix(cron:session): session opened for user root
+2026-12-01T03:39:06.928780+00:00 server1 sshd[13027]: Failed password for root from 198.51.100.69 port 57195 ssh2
+2026-12-01T03:39:10.009810+00:00 server1 sshd[91964]: Failed password for root from 198.51.100.69 port 50187 ssh2
+2026-12-01T03:39:11.477014+00:00 server1 sshd[86509]: Failed password for root from 198.51.100.69 port 41152 ssh2
+2026-12-01T03:39:17.243878+00:00 server1 sshd[58239]: Failed password for root from 198.51.100.69 port 33240 ssh2
+2026-12-01T03:39:19.724431+00:00 server1 sshd[84053]: Failed password for root from 198.51.100.69 port 20733 ssh2
+2026-12-01T03:39:22.477690+00:00 server1 sshd[4492]: Failed password for root from 198.51.100.69 port 14078 ssh2
+2026-12-01T03:39:27.120106+00:00 server1 sshd[4954]: Failed password for root from 198.51.100.69 port 12898 ssh2
+2026-12-01T03:39:32.553975+00:00 server1 sshd[38772]: Failed password for root from 198.51.100.69 port 39314 ssh2
+2026-12-01T03:39:33.882773+00:00 server1 sshd[59816]: Failed password for root from 198.51.100.69 port 29618 ssh2
+2026-12-01T03:39:39.332804+00:00 server1 sshd[67599]: Failed password for root from 198.51.100.69 port 62222 ssh2
+2026-12-01T03:39:41.260243+00:00 server1 sshd[92254]: Failed password for root from 198.51.100.69 port 63084 ssh2
+2026-12-01T03:39:44.834110+00:00 server1 sshd[74559]: Failed password for root from 198.51.100.69 port 37292 ssh2
+2026-12-01T03:39:46.392317+00:00 server1 sshd[57118]: Failed password for root from 198.51.100.69 port 55528 ssh2
+2026-12-01T03:39:51.216640+00:00 server1 sshd[33030]: Failed password for root from 198.51.100.69 port 59769 ssh2
+2026-12-01T03:39:57.211722+00:00 server1 sshd[97999]: Failed password for root from 198.51.100.69 port 23362 ssh2
+2026-12-01T03:39:58.045433+00:00 server1 sshd[72639]: Failed password for root from 198.51.100.69 port 19854 ssh2
+2026-12-01T03:40:03.603276+00:00 server1 sshd[31869]: Failed password for root from 198.51.100.69 port 9881 ssh2
+2026-12-01T03:40:04.622818+00:00 server1 sshd[33960]: Failed password for root from 198.51.100.69 port 48505 ssh2
+2026-12-01T03:40:10.391992+00:00 server1 sshd[87126]: Failed password for root from 198.51.100.69 port 35693 ssh2
+2026-12-01T03:40:12.977577+00:00 server1 sshd[76421]: Failed password for root from 198.51.100.69 port 5441 ssh2
+2026-12-01T03:40:18.430758+00:00 server1 sshd[97732]: Failed password for root from 198.51.100.69 port 38040 ssh2
+2026-12-01T03:40:19.667597+00:00 server1 sshd[14544]: Failed password for root from 198.51.100.69 port 6765 ssh2
+2026-12-01T03:40:24.879188+00:00 server1 sshd[2752]: Failed password for root from 198.51.100.69 port 43953 ssh2
+2026-12-01T03:40:25.614248+00:00 server1 sshd[45389]: Failed password for root from 198.51.100.69 port 52261 ssh2
+2026-12-01T03:40:26.870684+00:00 server1 sshd[12143]: Failed password for root from 198.51.100.69 port 4206 ssh2
+2026-12-01T03:40:31.519107+00:00 server1 sshd[49628]: Failed password for root from 198.51.100.69 port 3526 ssh2
+2026-12-01T03:40:35.690710+00:00 server1 sshd[19747]: Failed password for root from 198.51.100.69 port 59590 ssh2
+2026-12-01T03:40:40.294107+00:00 server1 sshd[60962]: Failed password for root from 198.51.100.69 port 44443 ssh2
+2026-12-01T03:40:44.389932+00:00 server1 sshd[49988]: Failed password for root from 198.51.100.69 port 5882 ssh2
+2026-12-01T03:40:48.665399+00:00 server1 sshd[94165]: Failed password for root from 198.51.100.69 port 56378 ssh2
+2026-12-01T03:40:50.855011+00:00 server1 sshd[13678]: Failed password for root from 198.51.100.69 port 21428 ssh2
+2026-12-01T03:40:52.415442+00:00 server1 sshd[52445]: Failed password for root from 198.51.100.69 port 62937 ssh2
+2026-12-01T03:40:57.850011+00:00 server1 sshd[97321]: Failed password for root from 198.51.100.69 port 33085 ssh2
+2026-12-01T03:41:00.526789+00:00 server1 sshd[34077]: Failed password for root from 198.51.100.69 port 44577 ssh2
+2026-12-01T03:41:03.406881+00:00 server1 sshd[29782]: Failed password for root from 198.51.100.69 port 51470 ssh2
+2026-12-01T03:41:08.835727+00:00 server1 sshd[28841]: Failed password for root from 198.51.100.69 port 63993 ssh2
+2026-12-01T03:41:10.398510+00:00 server1 sshd[48296]: Failed password for root from 198.51.100.69 port 58730 ssh2
+2026-12-01T03:41:16.224658+00:00 server1 sshd[95813]: Failed password for root from 198.51.100.69 port 42603 ssh2
+2026-12-01T03:41:20.760928+00:00 server1 sshd[7086]: Failed password for root from 198.51.100.69 port 5071 ssh2
+2026-12-01T03:41:21.543604+00:00 server1 sshd[93148]: Failed password for root from 198.51.100.69 port 30632 ssh2
+2026-12-01T03:41:23.407518+00:00 server1 sshd[28010]: Failed password for root from 198.51.100.69 port 45991 ssh2
+2026-12-01T03:41:28.200516+00:00 server1 sshd[78879]: Failed password for root from 198.51.100.69 port 45159 ssh2
+2026-12-01T03:41:31.500241+00:00 server1 sshd[54041]: Failed password for root from 198.51.100.69 port 2820 ssh2
+2026-12-01T03:41:33.543694+00:00 server1 sshd[31748]: Failed password for root from 198.51.100.69 port 30922 ssh2
+2026-12-01T03:41:35.128481+00:00 server1 sshd[60141]: Failed password for root from 198.51.100.69 port 34041 ssh2
+2026-12-01T03:41:37.382076+00:00 server1 sshd[41792]: Failed password for root from 198.51.100.69 port 34252 ssh2
+2026-12-01T03:41:39.059513+00:00 server1 sshd[11548]: Failed password for root from 198.51.100.69 port 21941 ssh2
+2026-12-01T03:41:39.748560+00:00 server1 sshd[8268]: Failed password for root from 198.51.100.69 port 11348 ssh2
+2026-12-01T03:41:43.995285+00:00 server1 sshd[52482]: Failed password for root from 198.51.100.69 port 10424 ssh2
+2026-12-01T03:41:49.719360+00:00 server1 sshd[65308]: Failed password for root from 198.51.100.69 port 58745 ssh2
+2026-12-01T03:41:54.600414+00:00 server1 sshd[62886]: Failed password for root from 198.51.100.53 port 11661 ssh2
+2026-12-01T03:41:55.597471+00:00 server1 sshd[98640]: Failed password for root from 198.51.100.69 port 2554 ssh2
+2026-12-01T03:41:57.698149+00:00 server1 sshd[90831]: Failed password for root from 198.51.100.69 port 34339 ssh2
+2026-12-01T03:42:01.189085+00:00 server1 sshd[52695]: Failed password for root from 198.51.100.69 port 38743 ssh2
+2026-12-01T03:42:04.514130+00:00 server1 sshd[56081]: Failed password for root from 198.51.100.69 port 45696 ssh2
+2026-12-01T03:42:06.124849+00:00 server1 sshd[80733]: Failed password for root from 198.51.100.69 port 62328 ssh2
+2026-12-01T03:42:07.163079+00:00 server1 sshd[64606]: Failed password for root from 198.51.100.69 port 59452 ssh2
+2026-12-01T03:42:09.084102+00:00 server1 sshd[76875]: Failed password for root from 198.51.100.69 port 48471 ssh2
+2026-12-01T03:42:12.373889+00:00 server1 sshd[60781]: Failed password for root from 198.51.100.69 port 17829 ssh2
+2026-12-01T03:42:15.139523+00:00 server1 sshd[4727]: Failed password for root from 198.51.100.69 port 41049 ssh2
+2026-12-01T03:42:18.645762+00:00 server1 sshd[42237]: Failed password for root from 198.51.100.69 port 27855 ssh2
+2026-12-01T03:42:22.025311+00:00 server1 sshd[96347]: Failed password for root from 198.51.100.69 port 9016 ssh2
+2026-12-01T03:42:26.955260+00:00 server1 sshd[43867]: Failed password for root from 198.51.100.69 port 26382 ssh2
+2026-12-01T03:42:29.806549+00:00 server1 sshd[62572]: Failed password for root from 198.51.100.69 port 49009 ssh2
+2026-12-01T03:42:33.102002+00:00 server1 sshd[48231]: Failed password for root from 198.51.100.69 port 40578 ssh2
+2026-12-01T03:42:38.245131+00:00 server1 sshd[93351]: Failed password for root from 198.51.100.69 port 50480 ssh2
+2026-12-01T03:42:39.534384+00:00 server1 sshd[85487]: Failed password for root from 198.51.100.69 port 55728 ssh2
+2026-12-01T03:42:43.251703+00:00 server1 sshd[94676]: Failed password for root from 198.51.100.69 port 58628 ssh2
+2026-12-01T03:42:43.781115+00:00 server1 sshd[40309]: Failed password for root from 198.51.100.69 port 5328 ssh2
+2026-12-01T03:42:45.238206+00:00 server1 sshd[74141]: Failed password for root from 198.51.100.69 port 55964 ssh2
+2026-12-01T03:42:50.761576+00:00 server1 sshd[91769]: Failed password for root from 198.51.100.69 port 5365 ssh2
+2026-12-01T03:42:56.721668+00:00 server1 sshd[61226]: Failed password for root from 198.51.100.69 port 20985 ssh2
+2026-12-01T03:42:58.977790+00:00 server1 sshd[36884]: Failed password for root from 198.51.100.69 port 54838 ssh2
+2026-12-01T03:43:01.849113+00:00 server1 sshd[82525]: Failed password for root from 198.51.100.69 port 41488 ssh2
+2026-12-01T03:43:03.262078+00:00 server1 sshd[28497]: Failed password for root from 198.51.100.69 port 28352 ssh2
+2026-12-01T03:43:06.617324+00:00 server1 sshd[43352]: Failed password for root from 198.51.100.69 port 38935 ssh2
+2026-12-01T03:43:09.525234+00:00 server1 sshd[40260]: Failed password for root from 198.51.100.69 port 41732 ssh2
+2026-12-01T03:43:11.148015+00:00 server1 sshd[45484]: Failed password for root from 198.51.100.69 port 53398 ssh2
+2026-12-01T03:43:17.082775+00:00 server1 sshd[85169]: Failed password for root from 198.51.100.69 port 13700 ssh2
+2026-12-01T03:43:20.677860+00:00 server1 sshd[52407]: Failed password for root from 198.51.100.69 port 37773 ssh2
+2026-12-01T03:43:24.026801+00:00 server1 sshd[59104]: Failed password for root from 198.51.100.69 port 17849 ssh2
+2026-12-01T03:43:24.905104+00:00 server1 sshd[67802]: Failed password for root from 198.51.100.69 port 1559 ssh2
+2026-12-01T03:43:29.165440+00:00 server1 sshd[9765]: Failed password for root from 198.51.100.69 port 63640 ssh2
+2026-12-01T03:43:29.735857+00:00 server1 sshd[9806]: Failed password for root from 198.51.100.69 port 51094 ssh2
+2026-12-01T03:43:30.681326+00:00 server1 sshd[82479]: Failed password for root from 198.51.100.69 port 57939 ssh2
+2026-12-01T03:43:34.690310+00:00 server1 sshd[36274]: Failed password for root from 198.51.100.69 port 35074 ssh2
+2026-12-01T03:43:36.680145+00:00 server1 sshd[38538]: Failed password for root from 198.51.100.69 port 44735 ssh2
+2026-12-01T03:43:39.557362+00:00 server1 sshd[96711]: Failed password for root from 198.51.100.69 port 47864 ssh2
+2026-12-01T03:43:43.871288+00:00 server1 sshd[85236]: Failed password for root from 198.51.100.69 port 61799 ssh2
+2026-12-01T03:43:46.874014+00:00 server1 sshd[30467]: Failed password for root from 198.51.100.69 port 7555 ssh2
+2026-12-01T03:46:47.088807+00:00 server1 CRON[83369]: pam_unix(cron:session): session opened for user root
+2026-12-01T03:47:08.637087+00:00 server1 sshd[32600]: Failed password for root from 198.51.100.53 port 8308 ssh2
+2026-12-01T03:48:46.980572+00:00 server1 CRON[94780]: pam_unix(cron:session): session opened for user root
+2026-12-01T03:53:28.925963+00:00 server1 sshd[24362]: Failed password for root from 198.51.100.53 port 11283 ssh2
+2026-12-01T03:55:40.685776+00:00 server1 CRON[27430]: pam_unix(cron:session): session opened for user root
+2026-12-01T04:00:46.871436+00:00 server1 sshd[36947]: Failed password for root from 198.51.100.53 port 65042 ssh2
+2026-12-01T04:04:08.454438+00:00 server1 CRON[76948]: pam_unix(cron:session): session opened for user root
+2026-12-01T04:08:14.459774+00:00 server1 CRON[78144]: pam_unix(cron:session): session opened for user root
+2026-12-01T04:09:21.742266+00:00 server1 sshd[76643]: Failed password for root from 198.51.100.53 port 53179 ssh2
+2026-12-01T04:11:51.844826+00:00 server1 sshd[72016]: Accepted password for asha from 192.0.2.10 port 44593 ssh2
+2026-12-01T04:14:24.222454+00:00 server1 CRON[69660]: pam_unix(cron:session): session opened for user root
+2026-12-01T04:16:13.219996+00:00 server1 sshd[21707]: Failed password for root from 198.51.100.53 port 24542 ssh2
+2026-12-01T04:16:16.421863+00:00 server1 CRON[76827]: pam_unix(cron:session): session opened for user root
+2026-12-01T04:21:23.847614+00:00 server1 sshd[37766]: Failed password for root from 198.51.100.53 port 41913 ssh2
+2026-12-01T04:22:29.713650+00:00 server1 CRON[43502]: pam_unix(cron:session): session opened for user root
+2026-12-01T04:26:24.190257+00:00 server1 CRON[73907]: pam_unix(cron:session): session opened for user root
+2026-12-01T04:28:22.430583+00:00 server1 CRON[36062]: pam_unix(cron:session): session opened for user root
+2026-12-01T04:31:21.911486+00:00 server1 sshd[8717]: Failed password for root from 198.51.100.53 port 33586 ssh2
+2026-12-01T04:37:22.794292+00:00 server1 sshd[28065]: Failed password for root from 198.51.100.53 port 52542 ssh2
+2026-12-01T04:38:22.658220+00:00 server1 CRON[70126]: pam_unix(cron:session): session opened for user root
+2026-12-01T04:41:15.917822+00:00 server1 CRON[77623]: pam_unix(cron:session): session opened for user root
+2026-12-01T04:42:26.267371+00:00 server1 sshd[71937]: Failed password for root from 198.51.100.53 port 42624 ssh2
+2026-12-01T04:42:44.558388+00:00 server1 CRON[20257]: pam_unix(cron:session): session opened for user root
+2026-12-01T04:44:39.734214+00:00 server1 CRON[39938]: pam_unix(cron:session): session opened for user root
+2026-12-01T04:50:08.686874+00:00 server1 sshd[96183]: Failed password for root from 198.51.100.53 port 26022 ssh2
+2026-12-01T04:57:48.687802+00:00 server1 sshd[40831]: Failed password for root from 198.51.100.53 port 8882 ssh2
+2026-12-01T05:04:08.868524+00:00 server1 CRON[58650]: pam_unix(cron:session): session opened for user root
+2026-12-01T05:07:09.773670+00:00 server1 sshd[76008]: Failed password for root from 198.51.100.53 port 45536 ssh2
+2026-12-01T05:08:45.389302+00:00 server1 CRON[15942]: pam_unix(cron:session): session opened for user root
+2026-12-01T05:13:30.724671+00:00 server1 sshd[71248]: Accepted password for kiran from 192.0.2.18 port 62309 ssh2
+2026-12-01T05:13:56.729900+00:00 server1 CRON[74655]: pam_unix(cron:session): session opened for user root
+2026-12-01T05:17:00.881773+00:00 server1 sshd[15041]: Failed password for root from 198.51.100.53 port 54341 ssh2
+2026-12-01T05:23:16.259120+00:00 server1 sshd[4065]: Failed password for hari from 192.0.2.16 port 60269 ssh2
+2026-12-01T05:23:22.148264+00:00 server1 sshd[2632]: Accepted password for hari from 192.0.2.16 port 49996 ssh2
+2026-12-01T05:24:18.408283+00:00 server1 sshd[79854]: Failed password for root from 198.51.100.53 port 48537 ssh2
+2026-12-01T05:30:03.935344+00:00 server1 CRON[96598]: pam_unix(cron:session): session opened for user root
+2026-12-01T05:31:19.131342+00:00 server1 sshd[96330]: Failed password for root from 198.51.100.53 port 24303 ssh2
+2026-12-01T05:33:14.841268+00:00 server1 CRON[31788]: pam_unix(cron:session): session opened for user root
+2026-12-01T05:37:32.145091+00:00 server1 sshd[45605]: Accepted password for deepa from 192.0.2.13 port 57465 ssh2
+2026-12-01T05:39:19.776039+00:00 server1 sshd[36905]: Failed password for root from 198.51.100.53 port 64924 ssh2
+2026-12-01T05:44:39.203952+00:00 server1 CRON[10135]: pam_unix(cron:session): session opened for user root
+2026-12-01T05:46:30.988942+00:00 server1 sshd[4484]: Failed password for root from 198.51.100.53 port 58148 ssh2
+2026-12-01T05:47:59.148165+00:00 server1 sshd[17965]: Accepted password for elina from 192.0.2.14 port 10745 ssh2
+2026-12-01T05:52:27.729413+00:00 server1 sshd[58177]: Failed password for root from 198.51.100.53 port 34932 ssh2
+2026-12-01T05:54:14.841789+00:00 server1 sshd[85944]: Accepted password for asha from 192.0.2.10 port 59549 ssh2
+2026-12-01T05:59:43.533285+00:00 server1 sshd[69055]: Failed password for root from 198.51.100.53 port 33169 ssh2
+2026-12-01T05:59:57.329977+00:00 server1 CRON[80807]: pam_unix(cron:session): session opened for user root
+2026-12-01T06:01:22.994610+00:00 server1 CRON[2494]: pam_unix(cron:session): session opened for user root
+2026-12-01T06:04:59.811395+00:00 server1 CRON[89982]: pam_unix(cron:session): session opened for user root
+2026-12-01T06:06:27.719691+00:00 server1 sshd[64535]: Failed password for root from 198.51.100.53 port 2898 ssh2
+2026-12-01T06:09:49.979973+00:00 server1 CRON[28146]: pam_unix(cron:session): session opened for user root
+2026-12-01T06:13:01.043051+00:00 server1 sshd[76809]: Accepted password for elina from 192.0.2.14 port 11878 ssh2
+2026-12-01T06:16:16.995983+00:00 server1 sshd[32917]: Failed password for root from 198.51.100.53 port 46301 ssh2
+2026-12-01T06:16:59.500478+00:00 server1 sshd[57012]: Failed password for bikash from 192.0.2.11 port 57029 ssh2
+2026-12-01T06:17:17.135107+00:00 server1 sshd[84408]: Accepted password for bikash from 192.0.2.11 port 4485 ssh2
+2026-12-01T06:21:31.904726+00:00 server1 sshd[19135]: Failed password for bikash from 192.0.2.11 port 63901 ssh2
+2026-12-01T06:21:51.412383+00:00 server1 sshd[87370]: Accepted password for bikash from 192.0.2.11 port 41453 ssh2
+2026-12-01T06:25:54.391129+00:00 server1 sshd[67396]: Failed password for root from 198.51.100.53 port 10684 ssh2
+2026-12-01T06:31:08.327932+00:00 server1 CRON[28501]: pam_unix(cron:session): session opened for user root
+2026-12-01T06:33:20.563159+00:00 server1 sshd[92242]: Failed password for root from 198.51.100.53 port 59110 ssh2
+2026-12-01T06:34:49.128775+00:00 server1 sshd[69893]: Accepted password for bikash from 192.0.2.11 port 38459 ssh2
+2026-12-01T06:35:54.719021+00:00 server1 CRON[26629]: pam_unix(cron:session): session opened for user root
+2026-12-01T06:39:02.014484+00:00 server1 sshd[19176]: Accepted password for kiran from 192.0.2.18 port 23766 ssh2
+2026-12-01T06:40:54.610253+00:00 server1 sshd[78305]: Failed password for root from 198.51.100.53 port 61546 ssh2
+2026-12-01T06:46:47.037478+00:00 server1 sshd[85479]: Accepted password for deepa from 192.0.2.13 port 34558 ssh2
+2026-12-01T06:47:50.346628+00:00 server1 CRON[49415]: pam_unix(cron:session): session opened for user root
+2026-12-01T06:50:49.363399+00:00 server1 CRON[20755]: pam_unix(cron:session): session opened for user root
+2026-12-01T06:52:00.150112+00:00 server1 sshd[71764]: Failed password for root from 198.51.100.53 port 42210 ssh2
+2026-12-01T06:52:09.314475+00:00 server1 CRON[23858]: pam_unix(cron:session): session opened for user root
+2026-12-01T06:58:49.489985+00:00 server1 sshd[33783]: Accepted password for kiran from 192.0.2.18 port 50662 ssh2
+2026-12-01T07:01:54.861390+00:00 server1 sshd[69840]: Failed password for root from 198.51.100.53 port 54223 ssh2
+2026-12-01T07:08:21.143700+00:00 server1 CRON[21295]: pam_unix(cron:session): session opened for user root
+2026-12-01T07:12:32.276290+00:00 server1 sshd[47913]: Failed password for root from 198.51.100.53 port 54836 ssh2
+2026-12-01T07:13:01.096388+00:00 server1 CRON[68555]: pam_unix(cron:session): session opened for user root
+2026-12-01T07:19:40.016171+00:00 server1 CRON[27626]: pam_unix(cron:session): session opened for user root
+2026-12-01T07:22:01.926548+00:00 server1 sshd[36925]: Failed password for root from 198.51.100.53 port 16305 ssh2
+2026-12-01T07:23:48.208719+00:00 server1 CRON[99065]: pam_unix(cron:session): session opened for user root
+2026-12-01T07:24:55.488608+00:00 server1 sshd[14003]: Accepted password for bikash from 192.0.2.11 port 61881 ssh2
+2026-12-01T07:27:46.611211+00:00 server1 sshd[72988]: Accepted password for elina from 192.0.2.14 port 10220 ssh2
+2026-12-01T07:27:54.455207+00:00 server1 sshd[81558]: Accepted password for gita from 192.0.2.15 port 21032 ssh2
+2026-12-01T07:28:03.936840+00:00 server1 sshd[39662]: Failed password for root from 198.51.100.53 port 34147 ssh2
+2026-12-01T07:30:17.997000+00:00 server1 sshd[90212]: Accepted password for hari from 192.0.2.16 port 48110 ssh2
+2026-12-01T07:30:54.386812+00:00 server1 CRON[80146]: pam_unix(cron:session): session opened for user root
+2026-12-01T07:37:14.113871+00:00 server1 sshd[46042]: Failed password for root from 198.51.100.53 port 53100 ssh2
+2026-12-01T07:46:49.591665+00:00 server1 sshd[60734]: Failed password for root from 198.51.100.53 port 60806 ssh2
+2026-12-01T07:54:35.302043+00:00 server1 sshd[62335]: Failed password for root from 198.51.100.53 port 25910 ssh2
+2026-12-01T07:54:36.065803+00:00 server1 CRON[33035]: pam_unix(cron:session): session opened for user root
+2026-12-01T08:06:12.285991+00:00 server1 sshd[58752]: Failed password for root from 198.51.100.53 port 61753 ssh2
+2026-12-01T08:11:31.145072+00:00 server1 CRON[32245]: pam_unix(cron:session): session opened for user root
+2026-12-01T08:13:22.045026+00:00 server1 sshd[4881]: Failed password for root from 198.51.100.53 port 31366 ssh2
+2026-12-01T08:18:07.659663+00:00 server1 CRON[71071]: pam_unix(cron:session): session opened for user root
+2026-12-01T08:20:11.135497+00:00 server1 CRON[37486]: pam_unix(cron:session): session opened for user root
+2026-12-01T08:21:13.665866+00:00 server1 sshd[48660]: Failed password for root from 198.51.100.53 port 60933 ssh2
+2026-12-01T08:23:45.679946+00:00 server1 CRON[7333]: pam_unix(cron:session): session opened for user root
+2026-12-01T08:28:55.403034+00:00 server1 CRON[36407]: pam_unix(cron:session): session opened for user root
+2026-12-01T08:32:33.683269+00:00 server1 sshd[67954]: Failed password for root from 198.51.100.53 port 57255 ssh2
+2026-12-01T08:33:15.690156+00:00 server1 CRON[77715]: pam_unix(cron:session): session opened for user root
+2026-12-01T08:35:14.767694+00:00 server1 CRON[60684]: pam_unix(cron:session): session opened for user root
+2026-12-01T08:35:48.816472+00:00 server1 CRON[11165]: pam_unix(cron:session): session opened for user root
+2026-12-01T08:37:33.569201+00:00 server1 CRON[73708]: pam_unix(cron:session): session opened for user root
+2026-12-01T08:44:05.901971+00:00 server1 sshd[43541]: Failed password for root from 198.51.100.53 port 4373 ssh2
+2026-12-01T08:44:06.871709+00:00 server1 CRON[73105]: pam_unix(cron:session): session opened for user root
+2026-12-01T08:46:23.928928+00:00 server1 CRON[10620]: pam_unix(cron:session): session opened for user root
+2026-12-01T08:47:56.175074+00:00 server1 CRON[52277]: pam_unix(cron:session): session opened for user root
+2026-12-01T08:50:34.910581+00:00 server1 CRON[86676]: pam_unix(cron:session): session opened for user root
+2026-12-01T09:00:59.131886+00:00 server1 CRON[58534]: pam_unix(cron:session): session opened for user root
+2026-12-01T09:01:45.910449+00:00 server1 sshd[17458]: Failed password for hari from 192.0.2.16 port 29737 ssh2
+2026-12-01T09:01:59.868890+00:00 server1 sshd[28689]: Accepted password for hari from 192.0.2.16 port 33003 ssh2
+2026-12-01T09:02:06.763311+00:00 server1 CRON[90345]: pam_unix(cron:session): session opened for user root
+2026-12-01T09:03:06.264172+00:00 server1 sshd[99120]: Accepted password for ishan from 192.0.2.17 port 42694 ssh2
+2026-12-01T09:04:51.157006+00:00 server1 CRON[48157]: pam_unix(cron:session): session opened for user root
+2026-12-01T09:07:36.240961+00:00 server1 CRON[74295]: pam_unix(cron:session): session opened for user root
+2026-12-01T09:10:15.135857+00:00 server1 CRON[27208]: pam_unix(cron:session): session opened for user root
+2026-12-01T09:10:26.433079+00:00 server1 sshd[9401]: Accepted password for gita from 192.0.2.15 port 38701 ssh2
+2026-12-01T09:16:09.066381+00:00 server1 CRON[29656]: pam_unix(cron:session): session opened for user root
+2026-12-01T09:19:29.684254+00:00 server1 CRON[71640]: pam_unix(cron:session): session opened for user root
+2026-12-01T09:19:59.765652+00:00 server1 CRON[93680]: pam_unix(cron:session): session opened for user root
+2026-12-01T09:23:09.138494+00:00 server1 CRON[95278]: pam_unix(cron:session): session opened for user root
+2026-12-01T09:37:09.497578+00:00 server1 CRON[36773]: pam_unix(cron:session): session opened for user root
+2026-12-01T09:37:59.826318+00:00 server1 sshd[90201]: Accepted password for maya from 192.0.2.19 port 36787 ssh2
+2026-12-01T09:42:25.047666+00:00 server1 CRON[4337]: pam_unix(cron:session): session opened for user root
+2026-12-01T09:42:49.107634+00:00 server1 CRON[47921]: pam_unix(cron:session): session opened for user root
+2026-12-01T09:43:36.263969+00:00 server1 CRON[78883]: pam_unix(cron:session): session opened for user root
+2026-12-01T09:49:26.019883+00:00 server1 CRON[92863]: pam_unix(cron:session): session opened for user root
+2026-12-01T09:50:16.939855+00:00 server1 CRON[48090]: pam_unix(cron:session): session opened for user root
+2026-12-01T09:50:42.102868+00:00 server1 CRON[36548]: pam_unix(cron:session): session opened for user root
+2026-12-01T09:56:35.732091+00:00 server1 sshd[97084]: Accepted password for hari from 192.0.2.16 port 64887 ssh2
+2026-12-01T10:07:36.687519+00:00 server1 CRON[72459]: pam_unix(cron:session): session opened for user root
+2026-12-01T10:17:12.160460+00:00 server1 CRON[48602]: pam_unix(cron:session): session opened for user root
+2026-12-01T10:18:10.029334+00:00 server1 CRON[32753]: pam_unix(cron:session): session opened for user root
+2026-12-01T10:28:24.191017+00:00 server1 sshd[18603]: Accepted password for chandra from 192.0.2.12 port 46250 ssh2
+2026-12-01T10:38:39.688734+00:00 server1 sshd[94819]: Invalid user test from 198.51.100.222 port 55671
+2026-12-01T10:38:39.788734+00:00 server1 sshd[8487]: Failed password for invalid user test from 198.51.100.222 port 55671 ssh2
+2026-12-01T10:38:53.617944+00:00 server1 sshd[72126]: Invalid user test from 198.51.100.222 port 37268
+2026-12-01T10:38:53.717944+00:00 server1 sshd[7324]: Failed password for invalid user test from 198.51.100.222 port 37268 ssh2
+2026-12-01T10:39:30.740814+00:00 server1 sshd[70653]: Invalid user test from 198.51.100.222 port 1723
+2026-12-01T10:39:30.840814+00:00 server1 sshd[52459]: Failed password for invalid user test from 198.51.100.222 port 1723 ssh2
+2026-12-01T10:40:06.862619+00:00 server1 sshd[96335]: Invalid user pi from 198.51.100.222 port 26594
+2026-12-01T10:40:06.962619+00:00 server1 sshd[56102]: Failed password for invalid user pi from 198.51.100.222 port 26594 ssh2
+2026-12-01T10:40:27.219514+00:00 server1 sshd[70400]: Invalid user pi from 198.51.100.222 port 18247
+2026-12-01T10:40:27.319514+00:00 server1 sshd[43201]: Failed password for invalid user pi from 198.51.100.222 port 18247 ssh2
+2026-12-01T10:40:56.679713+00:00 server1 sshd[61599]: Invalid user git from 198.51.100.222 port 37214
+2026-12-01T10:40:56.779713+00:00 server1 sshd[23395]: Failed password for invalid user git from 198.51.100.222 port 37214 ssh2
+2026-12-01T10:41:14.690516+00:00 server1 CRON[62656]: pam_unix(cron:session): session opened for user root
+2026-12-01T10:41:36.317118+00:00 server1 sshd[86426]: Invalid user test from 198.51.100.222 port 47168
+2026-12-01T10:41:36.417118+00:00 server1 sshd[83993]: Failed password for invalid user test from 198.51.100.222 port 47168 ssh2
+2026-12-01T10:42:09.110068+00:00 server1 sshd[78651]: Invalid user test from 198.51.100.222 port 39855
+2026-12-01T10:42:09.210068+00:00 server1 sshd[28011]: Failed password for invalid user test from 198.51.100.222 port 39855 ssh2
+2026-12-01T10:43:57.027833+00:00 server1 CRON[38949]: pam_unix(cron:session): session opened for user root
+2026-12-01T10:45:49.988772+00:00 server1 CRON[75219]: pam_unix(cron:session): session opened for user root
+2026-12-01T10:48:32.958698+00:00 server1 sshd[56290]: Accepted password for asha from 192.0.2.10 port 39731 ssh2
+2026-12-01T10:57:07.894160+00:00 server1 CRON[92319]: pam_unix(cron:session): session opened for user root
+2026-12-01T10:59:14.271283+00:00 server1 CRON[55782]: pam_unix(cron:session): session opened for user root
+2026-12-01T11:07:21.516507+00:00 server1 CRON[81323]: pam_unix(cron:session): session opened for user root
+2026-12-01T11:14:10.414747+00:00 server1 CRON[45593]: pam_unix(cron:session): session opened for user root
+2026-12-01T11:22:51.835488+00:00 server1 CRON[80584]: pam_unix(cron:session): session opened for user root
+2026-12-01T11:27:25.880243+00:00 server1 sshd[20447]: Failed password for hari from 192.0.2.16 port 7959 ssh2
+2026-12-01T11:27:36.062074+00:00 server1 sshd[92963]: Accepted password for hari from 192.0.2.16 port 60359 ssh2
+2026-12-01T11:30:06.000968+00:00 server1 CRON[72214]: pam_unix(cron:session): session opened for user root
+2026-12-01T11:31:19.243944+00:00 server1 CRON[75012]: pam_unix(cron:session): session opened for user root
+2026-12-01T11:35:04.623078+00:00 server1 CRON[81098]: pam_unix(cron:session): session opened for user root
+2026-12-01T11:46:26.081411+00:00 server1 CRON[72076]: pam_unix(cron:session): session opened for user root
+2026-12-01T11:47:59.920981+00:00 server1 CRON[40082]: pam_unix(cron:session): session opened for user root
+2026-12-01T12:00:48.495394+00:00 server1 CRON[74752]: pam_unix(cron:session): session opened for user root
+2026-12-01T12:02:35.338175+00:00 server1 CRON[25065]: pam_unix(cron:session): session opened for user root
+2026-12-01T12:15:48.705795+00:00 server1 CRON[74019]: pam_unix(cron:session): session opened for user root
+2026-12-01T12:16:18.601106+00:00 server1 CRON[33394]: pam_unix(cron:session): session opened for user root
+2026-12-01T12:17:19.295912+00:00 server1 CRON[26906]: pam_unix(cron:session): session opened for user root
+2026-12-01T12:18:55.770429+00:00 server1 CRON[70387]: pam_unix(cron:session): session opened for user root
+2026-12-01T12:27:03.703986+00:00 server1 sshd[41696]: Accepted password for chandra from 192.0.2.12 port 53811 ssh2
+2026-12-01T12:31:53.704253+00:00 server1 CRON[7969]: pam_unix(cron:session): session opened for user root
+2026-12-01T12:33:27.668390+00:00 server1 CRON[66579]: pam_unix(cron:session): session opened for user root
+2026-12-01T12:33:29.280082+00:00 server1 CRON[76105]: pam_unix(cron:session): session opened for user root
+2026-12-01T12:37:48.781888+00:00 server1 CRON[92503]: pam_unix(cron:session): session opened for user root
+2026-12-01T12:37:55.917480+00:00 server1 CRON[52190]: pam_unix(cron:session): session opened for user root
+2026-12-01T12:47:41.878230+00:00 server1 CRON[42622]: pam_unix(cron:session): session opened for user root
+2026-12-01T12:54:35.617360+00:00 server1 sshd[35303]: Invalid user redis from 203.0.113.180 port 8319
+2026-12-01T12:54:35.717360+00:00 server1 sshd[36373]: Failed password for invalid user redis from 203.0.113.180 port 8319 ssh2
+2026-12-01T12:55:02.099718+00:00 server1 sshd[34431]: Failed password for bikash from 203.0.113.180 port 25961 ssh2
+2026-12-01T12:55:28.297571+00:00 server1 sshd[50799]: Invalid user www from 203.0.113.180 port 43020
+2026-12-01T12:55:28.397571+00:00 server1 sshd[16782]: Failed password for invalid user www from 203.0.113.180 port 43020 ssh2
+2026-12-01T12:55:53.685375+00:00 server1 sshd[96444]: Invalid user minecraft from 203.0.113.180 port 47821
+2026-12-01T12:55:53.785375+00:00 server1 sshd[30700]: Failed password for invalid user minecraft from 203.0.113.180 port 47821 ssh2
+2026-12-01T12:55:57.733067+00:00 server1 CRON[86734]: pam_unix(cron:session): session opened for user root
+2026-12-01T12:56:19.794969+00:00 server1 sshd[7537]: Invalid user oracle from 203.0.113.180 port 58707
+2026-12-01T12:56:19.894969+00:00 server1 sshd[21568]: Failed password for invalid user oracle from 203.0.113.180 port 58707 ssh2
+2026-12-01T12:56:27.475248+00:00 server1 sshd[36023]: Invalid user deploy from 203.0.113.180 port 16646
+2026-12-01T12:56:27.575248+00:00 server1 sshd[15797]: Failed password for invalid user deploy from 203.0.113.180 port 16646 ssh2
+2026-12-01T12:56:51.118415+00:00 server1 sshd[99974]: Invalid user centos from 203.0.113.180 port 51597
+2026-12-01T12:56:51.218415+00:00 server1 sshd[65397]: Failed password for invalid user centos from 203.0.113.180 port 51597 ssh2
+2026-12-01T12:57:14.091571+00:00 server1 sshd[99697]: Invalid user pi from 203.0.113.180 port 14553
+2026-12-01T12:57:14.191571+00:00 server1 sshd[83173]: Failed password for invalid user pi from 203.0.113.180 port 14553 ssh2
+2026-12-01T12:57:32.210979+00:00 server1 sshd[31453]: Invalid user hadoop from 203.0.113.180 port 22671
+2026-12-01T12:57:32.310979+00:00 server1 sshd[69709]: Failed password for invalid user hadoop from 203.0.113.180 port 22671 ssh2
+2026-12-01T12:57:54.784344+00:00 server1 sshd[45601]: Invalid user postgres from 203.0.113.180 port 2395
+2026-12-01T12:57:54.884344+00:00 server1 sshd[42415]: Failed password for invalid user postgres from 203.0.113.180 port 2395 ssh2
+2026-12-01T12:58:09.997110+00:00 server1 sshd[93836]: Invalid user steam from 203.0.113.180 port 2469
+2026-12-01T12:58:10.097110+00:00 server1 sshd[52760]: Failed password for invalid user steam from 203.0.113.180 port 2469 ssh2
+2026-12-01T12:58:21.719337+00:00 server1 sshd[81126]: Invalid user zabbix from 203.0.113.180 port 46019
+2026-12-01T12:58:21.819336+00:00 server1 sshd[8855]: Failed password for invalid user zabbix from 203.0.113.180 port 46019 ssh2
+2026-12-01T12:58:40.882859+00:00 server1 sshd[14192]: Invalid user mysql from 203.0.113.180 port 4519
+2026-12-01T12:58:40.982859+00:00 server1 sshd[31717]: Failed password for invalid user mysql from 203.0.113.180 port 4519 ssh2
+2026-12-01T12:58:50.630610+00:00 server1 sshd[52949]: Failed password for maya from 203.0.113.180 port 39307 ssh2
+2026-12-01T12:59:06.965570+00:00 server1 sshd[18105]: Invalid user support from 203.0.113.180 port 36647
+2026-12-01T12:59:07.065570+00:00 server1 sshd[73748]: Failed password for invalid user support from 203.0.113.180 port 36647 ssh2
+2026-12-01T12:59:16.590484+00:00 server1 sshd[18854]: Invalid user user from 203.0.113.180 port 34838
+2026-12-01T12:59:16.690484+00:00 server1 sshd[44985]: Failed password for invalid user user from 203.0.113.180 port 34838 ssh2
+2026-12-01T12:59:25.759647+00:00 server1 sshd[11655]: Failed password for gita from 203.0.113.180 port 30589 ssh2
+2026-12-01T12:59:50.716097+00:00 server1 sshd[62965]: Failed password for asha from 203.0.113.180 port 3379 ssh2
+2026-12-01T13:00:13.206796+00:00 server1 sshd[53030]: Invalid user guest from 203.0.113.180 port 8495
+2026-12-01T13:00:13.306796+00:00 server1 sshd[83966]: Failed password for invalid user guest from 203.0.113.180 port 8495 ssh2
+2026-12-01T13:00:38.701392+00:00 server1 sshd[56951]: Invalid user dev from 203.0.113.180 port 28522
+2026-12-01T13:00:38.801392+00:00 server1 sshd[36433]: Failed password for invalid user dev from 203.0.113.180 port 28522 ssh2
+2026-12-01T13:00:49.850256+00:00 server1 sshd[49027]: Failed password for chandra from 203.0.113.180 port 53027 ssh2
+2026-12-01T13:01:07.094728+00:00 server1 sshd[16365]: Invalid user student from 203.0.113.180 port 55656
+2026-12-01T13:01:07.194728+00:00 server1 sshd[76348]: Failed password for invalid user student from 203.0.113.180 port 55656 ssh2
+2026-12-01T13:01:29.652031+00:00 server1 sshd[53181]: Failed password for elina from 203.0.113.180 port 34667 ssh2
+2026-12-01T13:01:35.838290+00:00 server1 sshd[68707]: Failed password for kiran from 203.0.113.180 port 21606 ssh2
+2026-12-01T13:12:23.318437+00:00 server1 CRON[81334]: pam_unix(cron:session): session opened for user root
+2026-12-01T13:13:34.099821+00:00 server1 CRON[45319]: pam_unix(cron:session): session opened for user root
+2026-12-01T13:20:06.783636+00:00 server1 CRON[70426]: pam_unix(cron:session): session opened for user root
+2026-12-01T13:21:19.519346+00:00 server1 CRON[87880]: pam_unix(cron:session): session opened for user root
+2026-12-01T13:27:52.102689+00:00 server1 sshd[74834]: Failed password for chandra from 192.0.2.12 port 27094 ssh2
+2026-12-01T13:28:02.520003+00:00 server1 sshd[12597]: Accepted password for chandra from 192.0.2.12 port 41161 ssh2
+2026-12-01T13:30:06.003120+00:00 server1 CRON[25803]: pam_unix(cron:session): session opened for user root
+2026-12-01T13:32:05.947703+00:00 server1 CRON[89070]: pam_unix(cron:session): session opened for user root
+2026-12-01T13:33:41.213423+00:00 server1 sshd[68652]: Failed password for kiran from 192.0.2.18 port 40400 ssh2
+2026-12-01T13:33:51.756868+00:00 server1 sshd[94240]: Accepted password for kiran from 192.0.2.18 port 49824 ssh2
+2026-12-01T13:35:57.532274+00:00 server1 CRON[97681]: pam_unix(cron:session): session opened for user root
+2026-12-01T13:43:16.901644+00:00 server1 CRON[7882]: pam_unix(cron:session): session opened for user root
+2026-12-01T13:49:06.359501+00:00 server1 sshd[87517]: Accepted password for deepa from 192.0.2.13 port 17029 ssh2
+2026-12-01T13:59:59.852625+00:00 server1 CRON[59290]: pam_unix(cron:session): session opened for user root
+2026-12-01T14:03:46.244029+00:00 server1 CRON[96718]: pam_unix(cron:session): session opened for user root
+2026-12-01T14:03:48.517649+00:00 server1 CRON[14405]: pam_unix(cron:session): session opened for user root
+2026-12-01T14:08:28.471859+00:00 server1 CRON[8196]: pam_unix(cron:session): session opened for user root
+2026-12-01T14:19:17.256159+00:00 server1 CRON[71624]: pam_unix(cron:session): session opened for user root
+2026-12-01T14:21:59.570431+00:00 server1 CRON[66644]: pam_unix(cron:session): session opened for user root
+2026-12-01T14:30:05.910322+00:00 server1 CRON[50642]: pam_unix(cron:session): session opened for user root
+2026-12-01T14:32:46.859391+00:00 server1 sshd[16419]: Accepted password for deepa from 192.0.2.13 port 22653 ssh2
+2026-12-01T14:34:05.685661+00:00 server1 CRON[52592]: pam_unix(cron:session): session opened for user root
+2026-12-01T14:40:47.993219+00:00 server1 CRON[87824]: pam_unix(cron:session): session opened for user root
+2026-12-01T14:42:51.865067+00:00 server1 sshd[52353]: Accepted password for kiran from 192.0.2.18 port 16235 ssh2
+2026-12-01T14:48:10.546604+00:00 server1 sshd[14106]: Accepted password for elina from 192.0.2.14 port 20675 ssh2
+2026-12-01T14:50:32.359711+00:00 server1 CRON[76654]: pam_unix(cron:session): session opened for user root
+2026-12-01T14:53:33.054171+00:00 server1 sshd[87275]: Accepted password for asha from 192.0.2.10 port 62399 ssh2
+2026-12-01T15:00:16.075187+00:00 server1 CRON[84638]: pam_unix(cron:session): session opened for user root
+2026-12-01T15:00:41.939598+00:00 server1 CRON[38714]: pam_unix(cron:session): session opened for user root
+2026-12-01T15:00:47.666615+00:00 server1 CRON[4866]: pam_unix(cron:session): session opened for user root
+2026-12-01T15:02:44.335732+00:00 server1 sshd[76836]: Accepted password for deepa from 192.0.2.13 port 26528 ssh2
+2026-12-01T15:03:17.963882+00:00 server1 CRON[17886]: pam_unix(cron:session): session opened for user root
+2026-12-01T15:14:25.630943+00:00 server1 CRON[6491]: pam_unix(cron:session): session opened for user root
+2026-12-01T15:15:32.603487+00:00 server1 CRON[82248]: pam_unix(cron:session): session opened for user root
+2026-12-01T15:21:06.014028+00:00 server1 sshd[27627]: Failed password for ishan from 192.0.2.17 port 26084 ssh2
+2026-12-01T15:21:18.924245+00:00 server1 sshd[84200]: Accepted password for ishan from 192.0.2.17 port 19218 ssh2
+2026-12-01T15:22:20.186899+00:00 server1 CRON[39823]: pam_unix(cron:session): session opened for user root
+2026-12-01T15:28:01.462664+00:00 server1 sshd[44670]: Accepted password for maya from 192.0.2.19 port 16571 ssh2
+2026-12-01T15:31:03.832866+00:00 server1 sshd[94677]: Failed password for hari from 192.0.2.16 port 15144 ssh2
+2026-12-01T15:31:21.106802+00:00 server1 sshd[53578]: Accepted password for hari from 192.0.2.16 port 63240 ssh2
+2026-12-01T15:55:47.375214+00:00 server1 CRON[83571]: pam_unix(cron:session): session opened for user root
+2026-12-01T16:02:17.905678+00:00 server1 CRON[32334]: pam_unix(cron:session): session opened for user root
+2026-12-01T16:02:23.203486+00:00 server1 sshd[30945]: Accepted password for bikash from 192.0.2.11 port 10828 ssh2
+2026-12-01T16:09:20.860878+00:00 server1 CRON[7075]: pam_unix(cron:session): session opened for user root
+2026-12-01T16:11:11.126559+00:00 server1 CRON[90630]: pam_unix(cron:session): session opened for user root
+2026-12-01T16:13:35.137081+00:00 server1 CRON[94971]: pam_unix(cron:session): session opened for user root
+2026-12-01T16:20:00.509295+00:00 server1 sshd[13869]: Accepted password for bikash from 192.0.2.11 port 63425 ssh2
+2026-12-01T16:50:58.991423+00:00 server1 CRON[34309]: pam_unix(cron:session): session opened for user root
+2026-12-01T17:03:32.213497+00:00 server1 CRON[11995]: pam_unix(cron:session): session opened for user root
+2026-12-01T17:09:49.213416+00:00 server1 sshd[70240]: Failed password for kiran from 203.0.113.174 port 56834 ssh2
+2026-12-01T17:09:52.318218+00:00 server1 sshd[1707]: Failed password for kiran from 203.0.113.174 port 27321 ssh2
+2026-12-01T17:09:58.045848+00:00 server1 sshd[40685]: Failed password for kiran from 203.0.113.174 port 34733 ssh2
+2026-12-01T17:10:00.455757+00:00 server1 sshd[36715]: Failed password for kiran from 203.0.113.174 port 57913 ssh2
+2026-12-01T17:10:03.669354+00:00 server1 sshd[61380]: Failed password for kiran from 203.0.113.174 port 44032 ssh2
+2026-12-01T17:10:08.657979+00:00 server1 sshd[10187]: Failed password for kiran from 203.0.113.174 port 1784 ssh2
+2026-12-01T17:10:18.611211+00:00 server1 sshd[14763]: Failed password for kiran from 203.0.113.174 port 53382 ssh2
+2026-12-01T17:10:23.997921+00:00 server1 sshd[12053]: Failed password for kiran from 203.0.113.174 port 9965 ssh2
+2026-12-01T17:10:28.427558+00:00 server1 sshd[67372]: Failed password for kiran from 203.0.113.174 port 56829 ssh2
+2026-12-01T17:10:34.688191+00:00 server1 sshd[38361]: Failed password for kiran from 203.0.113.174 port 18789 ssh2
+2026-12-01T17:10:41.237819+00:00 server1 sshd[38269]: Failed password for kiran from 203.0.113.174 port 29476 ssh2
+2026-12-01T17:10:43.350122+00:00 server1 sshd[11153]: Failed password for kiran from 203.0.113.174 port 48511 ssh2
+2026-12-01T17:10:46.199684+00:00 server1 sshd[27726]: Failed password for kiran from 203.0.113.174 port 50277 ssh2
+2026-12-01T17:10:53.289932+00:00 server1 sshd[95213]: Failed password for kiran from 203.0.113.174 port 18851 ssh2
+2026-12-01T17:11:01.924539+00:00 server1 sshd[68618]: Failed password for kiran from 203.0.113.174 port 12572 ssh2
+2026-12-01T17:11:03.201095+00:00 server1 sshd[62837]: Failed password for kiran from 203.0.113.174 port 15597 ssh2
+2026-12-01T17:11:09.331837+00:00 server1 sshd[28125]: Failed password for kiran from 203.0.113.174 port 37033 ssh2
+2026-12-01T17:11:10.337305+00:00 server1 sshd[44479]: Failed password for kiran from 203.0.113.174 port 11166 ssh2
+2026-12-01T17:11:15.181705+00:00 server1 sshd[47120]: Failed password for kiran from 203.0.113.174 port 7816 ssh2
+2026-12-01T17:11:19.493822+00:00 server1 sshd[13822]: Failed password for kiran from 203.0.113.174 port 54273 ssh2
+2026-12-01T17:11:26.144048+00:00 server1 sshd[48413]: Failed password for kiran from 203.0.113.174 port 48649 ssh2
+2026-12-01T17:11:28.245720+00:00 server1 sshd[65594]: Accepted password for kiran from 203.0.113.174 port 9449 ssh2
+2026-12-01T17:13:21.690616+00:00 server1 sshd[97386]: Accepted password for chandra from 192.0.2.12 port 28822 ssh2
+2026-12-01T17:18:51.093541+00:00 server1 CRON[9354]: pam_unix(cron:session): session opened for user root
+2026-12-01T17:21:42.964535+00:00 server1 CRON[85583]: pam_unix(cron:session): session opened for user root
+2026-12-01T17:21:48.899306+00:00 server1 CRON[79354]: pam_unix(cron:session): session opened for user root
+2026-12-01T17:25:12.809299+00:00 server1 CRON[60870]: pam_unix(cron:session): session opened for user root
+2026-12-01T17:31:46.949453+00:00 server1 CRON[48214]: pam_unix(cron:session): session opened for user root
+2026-12-01T17:33:46.601894+00:00 server1 sshd[96488]: Accepted password for maya from 192.0.2.19 port 1585 ssh2
+2026-12-01T17:35:56.359593+00:00 server1 CRON[99806]: pam_unix(cron:session): session opened for user root
+2026-12-01T17:48:29.745361+00:00 server1 sshd[96924]: Failed password for bikash from 192.0.2.11 port 4835 ssh2
+2026-12-01T17:48:37.921475+00:00 server1 sshd[17940]: Accepted password for bikash from 192.0.2.11 port 49207 ssh2
+2026-12-01T17:49:15.191476+00:00 server1 CRON[44870]: pam_unix(cron:session): session opened for user root
+2026-12-01T17:58:23.898705+00:00 server1 sshd[60316]: Accepted password for kiran from 192.0.2.18 port 36286 ssh2
+2026-12-01T17:58:26.426178+00:00 server1 CRON[32332]: pam_unix(cron:session): session opened for user root
+2026-12-01T18:01:41.875939+00:00 server1 CRON[93264]: pam_unix(cron:session): session opened for user root
+2026-12-01T18:06:54.245109+00:00 server1 CRON[6795]: pam_unix(cron:session): session opened for user root
+2026-12-01T18:07:18.635166+00:00 server1 sshd[93701]: Failed password for maya from 192.0.2.19 port 53341 ssh2
+2026-12-01T18:07:29.213405+00:00 server1 sshd[72235]: Accepted password for maya from 192.0.2.19 port 45918 ssh2
+2026-12-01T18:08:19.847625+00:00 server1 CRON[58705]: pam_unix(cron:session): session opened for user root
+2026-12-01T18:30:32.510339+00:00 server1 CRON[25645]: pam_unix(cron:session): session opened for user root
+2026-12-01T18:38:04.886544+00:00 server1 CRON[20545]: pam_unix(cron:session): session opened for user root
+2026-12-01T18:53:21.347953+00:00 server1 CRON[80701]: pam_unix(cron:session): session opened for user root
+2026-12-01T18:53:50.493042+00:00 server1 sshd[47364]: Failed password for gita from 192.0.2.15 port 32725 ssh2
+2026-12-01T18:53:56.808166+00:00 server1 sshd[3280]: Accepted password for gita from 192.0.2.15 port 10740 ssh2
+2026-12-01T19:00:01.434020+00:00 server1 CRON[59892]: pam_unix(cron:session): session opened for user root
+2026-12-01T19:02:41.807948+00:00 server1 CRON[62035]: pam_unix(cron:session): session opened for user root
+2026-12-01T19:06:14.683598+00:00 server1 sshd[59449]: Accepted password for deepa from 192.0.2.13 port 64160 ssh2
+2026-12-01T19:27:41.581153+00:00 server1 CRON[29246]: pam_unix(cron:session): session opened for user root
+2026-12-01T19:28:30.047702+00:00 server1 CRON[46284]: pam_unix(cron:session): session opened for user root
+2026-12-01T19:48:13.267812+00:00 server1 sshd[33669]: Accepted password for ishan from 192.0.2.17 port 6946 ssh2
+2026-12-01T19:50:36.315332+00:00 server1 CRON[51131]: pam_unix(cron:session): session opened for user root
+2026-12-01T19:52:20.598203+00:00 server1 CRON[6125]: pam_unix(cron:session): session opened for user root
+2026-12-01T19:56:34.300586+00:00 server1 sshd[27470]: Failed password for maya from 198.51.100.16 port 21185 ssh2
+2026-12-01T19:56:43.585091+00:00 server1 sshd[73800]: Failed password for maya from 198.51.100.16 port 34297 ssh2
+2026-12-01T19:56:53.979062+00:00 server1 sshd[68945]: Failed password for maya from 198.51.100.16 port 9275 ssh2
+2026-12-01T19:56:57.766294+00:00 server1 sshd[5787]: Failed password for maya from 198.51.100.16 port 61160 ssh2
+2026-12-01T19:57:08.762818+00:00 server1 sshd[31623]: Accepted password for maya from 198.51.100.16 port 63080 ssh2
+2026-12-01T20:06:25.224419+00:00 server1 CRON[63441]: pam_unix(cron:session): session opened for user root
+2026-12-01T20:09:56.386621+00:00 server1 CRON[71381]: pam_unix(cron:session): session opened for user root
+2026-12-01T20:19:44.926536+00:00 server1 sshd[30399]: Accepted password for deepa from 192.0.2.13 port 32404 ssh2
+2026-12-01T20:20:55.508074+00:00 server1 CRON[66811]: pam_unix(cron:session): session opened for user root
+2026-12-01T20:24:44.233646+00:00 server1 CRON[32813]: pam_unix(cron:session): session opened for user root
+2026-12-01T20:26:16.425073+00:00 server1 CRON[84183]: pam_unix(cron:session): session opened for user root
+2026-12-01T20:29:44.211552+00:00 server1 CRON[34777]: pam_unix(cron:session): session opened for user root
+2026-12-01T20:35:07.541516+00:00 server1 sshd[19025]: Accepted password for maya from 192.0.2.19 port 39039 ssh2
+2026-12-01T20:39:05.148249+00:00 server1 CRON[95878]: pam_unix(cron:session): session opened for user root
+2026-12-01T20:39:36.137584+00:00 server1 CRON[35934]: pam_unix(cron:session): session opened for user root
+2026-12-01T20:42:32.962643+00:00 server1 CRON[62393]: pam_unix(cron:session): session opened for user root
+2026-12-01T20:46:06.037430+00:00 server1 CRON[61035]: pam_unix(cron:session): session opened for user root
+2026-12-01T20:47:17.258038+00:00 server1 CRON[14157]: pam_unix(cron:session): session opened for user root
+2026-12-01T20:51:47.325349+00:00 server1 sshd[65299]: Accepted password for elina from 192.0.2.14 port 18525 ssh2
+2026-12-01T20:52:56.724440+00:00 server1 CRON[3362]: pam_unix(cron:session): session opened for user root
+2026-12-01T20:53:29.793736+00:00 server1 CRON[87519]: pam_unix(cron:session): session opened for user root
+2026-12-01T20:56:31.989674+00:00 server1 sshd[56049]: Accepted password for hari from 192.0.2.16 port 49489 ssh2
+2026-12-01T20:59:28.818127+00:00 server1 CRON[21695]: pam_unix(cron:session): session opened for user root
+2026-12-01T20:59:46.135387+00:00 server1 CRON[57584]: pam_unix(cron:session): session opened for user root
+2026-12-01T21:00:53.924382+00:00 server1 CRON[52967]: pam_unix(cron:session): session opened for user root
+2026-12-01T21:03:42.254113+00:00 server1 sshd[99522]: Accepted password for asha from 192.0.2.10 port 59277 ssh2
+2026-12-01T21:09:41.958563+00:00 server1 sshd[29423]: Accepted password for maya from 192.0.2.19 port 28991 ssh2
+2026-12-01T21:14:39.591766+00:00 server1 CRON[95695]: pam_unix(cron:session): session opened for user root
+2026-12-01T21:26:57.788511+00:00 server1 CRON[67253]: pam_unix(cron:session): session opened for user root
+2026-12-01T21:30:38.892128+00:00 server1 CRON[19924]: pam_unix(cron:session): session opened for user root
+2026-12-01T21:36:53.104318+00:00 server1 CRON[5128]: pam_unix(cron:session): session opened for user root
+2026-12-01T21:37:31.139238+00:00 server1 CRON[21727]: pam_unix(cron:session): session opened for user root
+2026-12-01T21:40:42.372900+00:00 server1 sshd[17703]: Accepted password for asha from 192.0.2.10 port 44556 ssh2
+2026-12-01T21:43:24.702223+00:00 server1 CRON[47674]: pam_unix(cron:session): session opened for user root
+2026-12-01T21:49:28.760297+00:00 server1 CRON[72219]: pam_unix(cron:session): session opened for user root
+2026-12-01T21:51:16.350118+00:00 server1 CRON[67972]: pam_unix(cron:session): session opened for user root
+2026-12-01T21:53:42.351371+00:00 server1 sshd[38536]: Accepted password for elina from 192.0.2.14 port 52545 ssh2
+2026-12-01T21:56:04.269711+00:00 server1 CRON[9533]: pam_unix(cron:session): session opened for user root
+2026-12-01T21:58:25.992676+00:00 server1 CRON[3997]: pam_unix(cron:session): session opened for user root

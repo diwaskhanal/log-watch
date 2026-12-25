@@ -1,0 +1,42 @@
+# Example settings for log-watch. Copy this file and keep only what you need.
+# No secrets in here: they come from environment variables.
+
+# Time zone of logs that do not say it themselves (old-style auth.log).
+timezone = "UTC"
+
+# Extra rule files, found next to this file.
+rule_files = ["extra-rules.toml"]
+
+[allow]
+# Never report these addresses or accounts.
+ips = ["192.0.2.6"]
+users = []
+
+# Change a built-in rule: threshold, window, quiet, baseline, factor,
+# severity, enabled, allow_ips, allow_users.
+[rules.path-scanning]
+threshold = 30
+allow_ips = ["192.0.2.7"]
+
+[rules.unknown-users]
+enabled = false
+
+# Alerts are sent only with the --send-alerts option.
+[alerts]
+server_name = "web1"
+min_severity = "high"
+repeat_every = "30m"
+include_log_lines = false # true sends parts of your logs to the outside service
+
+[alerts.webhook]
+style = "slack" # or "discord", or "json" for your own receiver
+url_env = "LOG_WATCH_WEBHOOK_URL"
+
+[alerts.email]
+host = "mail.example.com"
+port = 587
+security = "starttls" # or "tls"
+from = "log-watch@example.com"
+to = ["admin@example.com"]
+username_env = "LOG_WATCH_SMTP_USER"
+password_env = "LOG_WATCH_SMTP_PASSWORD"
