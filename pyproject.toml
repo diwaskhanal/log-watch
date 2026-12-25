@@ -35,7 +35,7 @@ target-version = "py311"
 select = ["E", "F", "W", "I", "B", "UP", "S", "SIM", "RUF"]
 
 [tool.ruff.lint.per-file-ignores]
-"tests/*" = ["S"]
+"tests/*" = ["S", "E501"]
 "src/log_watch/samples.py" = ["S311", "S608"] # sample data: random is fine, attack text is on purpose
 
 [tool.mypy]
