@@ -15,7 +15,8 @@ from dataclasses import dataclass
 from functools import lru_cache
 from urllib.parse import unquote_plus
 
-from log_watch.events import Event
+from log_watch.baseline import Baseline
+from log_watch.events import LOGIN_OK, Event
 from log_watch.findings import Finding, Summary
 from log_watch.rules import ConfigError, Rule
 from log_watch.text import clean
@@ -88,10 +89,12 @@ class Engine:
         repeat_every: float = 900.0,
         max_keys: int = 20_000,
         max_findings: int = 10_000,
+        baseline: Baseline | None = None,
     ) -> None:
         self.findings: list[Finding] = []
         self.active = [rule for rule in rules if rule.enabled]
         self.not_kept = 0  # findings beyond max_findings
+        self.baseline = baseline if baseline is not None else Baseline()
         self._repeat_every = repeat_every
         self._max_keys = max_keys
         self._max_findings = max_findings
@@ -112,11 +115,17 @@ class Engine:
                 alert = self._apply(rule, event)
                 if alert:
                     yield alert
+        if event.kind == LOGIN_OK and event.user:
+            self.baseline.learn(event)  # after the rules, so a login is not compared with itself
 
     def _apply(self, rule: Rule, event: Event) -> Alert | None:
         note = ""
         if rule.type == "pattern":
             note = _find_pattern(rule, event)
+            if not note:
+                return None
+        elif rule.type == "unusual":
+            note = self.baseline.unusual(rule.unusual, event, logins=rule.threshold, days=rule.days)
             if not note:
                 return None
         key = event.source if rule.group_by == "source" else getattr(event, rule.group_by)
@@ -125,6 +134,9 @@ class Engine:
         key = key[:200]
 
         state = self._state(rule, (event.source, key), event.ts)
+        if rule.unless and self._reported(rule.unless, (event.source, key), event.ts):
+            state.times.clear()  # start counting again when the other rule goes quiet
+            return None
         completes = rule.type == "sequence" and event.kind == rule.then
         if state.finding is None and completes and not _reached(rule, state, event.ts):
             return None  # an ordinary login
@@ -146,6 +158,14 @@ class Engine:
         if not (completes or self._observe(rule, state, event)):
             return None
         return self._open(rule, state, event, key, note)
+
+    def _reported(self, rule_id: str, key: tuple[str, str], ts: float) -> bool:
+        """Has the other rule an open finding for the same key?"""
+        rule = next((item for item in self.active if item.id == rule_id), None)
+        state = self._states[rule_id].get(key) if rule else None
+        if rule is None or state is None or state.finding is None:
+            return False
+        return ts - state.finding.seen.last_seen <= rule.quiet
 
     def _state(self, rule: Rule, key: tuple[str, str], ts: float) -> _State:
         states = self._states[rule.id]
@@ -172,7 +192,7 @@ class Engine:
 
     def _observe(self, rule: Rule, state: _State, event: Event) -> bool:
         """Take in one event and say if the rule's limit is now reached."""
-        if rule.type == "pattern":
+        if rule.type in ("pattern", "unusual"):
             return True
         if rule.type == "spike":
             return _spike(rule, state, event)

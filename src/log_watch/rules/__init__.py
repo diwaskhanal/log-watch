@@ -10,10 +10,10 @@ from importlib import resources
 from pathlib import Path
 from typing import Any
 
-from log_watch.events import KINDS, SOURCES, Event
+from log_watch.events import KINDS, LOGIN_OK, SOURCES, Event
 
 SEVERITIES = ("low", "medium", "high", "critical")
-TYPES = ("count", "distinct", "sequence", "pattern", "spike")
+TYPES = ("count", "distinct", "sequence", "pattern", "spike", "unusual")
 GROUPS = ("ip", "user", "source")
 TEXT_FIELDS = ("path", "agent", "referer", "user", "method")
 _UNITS = {"s": 1, "m": 60, "h": 3600, "d": 86400}
@@ -47,6 +47,9 @@ class Rule:
     quiet: float = 1800.0  # a repeat after this much silence is a new finding
     distinct: str = ""
     then: str = ""
+    unusual: str = ""  # what to compare with earlier logins: "hour" or "address"
+    days: int = 1  # different days with logins before an account is known well enough
+    unless: str = ""  # stay quiet while this other rule already reports the same thing
     baseline: float = 3600.0
     factor: float = 5.0
     sources: tuple[str, ...] = SOURCES
@@ -67,7 +70,7 @@ _KNOWN = {item.name for item in fields(Rule)}
 # What a config file may change about a rule, without rewriting it.
 TUNABLE = {
     "threshold", "window", "quiet", "baseline", "factor", "severity",
-    "enabled", "allow_ips", "allow_users",
+    "enabled", "allow_ips", "allow_users", "days",
 }  # fmt: skip
 
 
@@ -104,7 +107,7 @@ def _patterns(value: object, where: str) -> tuple[tuple[str, re.Pattern[str]], .
 def _convert(name: str, value: Any, where: str) -> Any:
     if name in ("window", "quiet", "baseline"):
         return seconds(value, where)
-    if name == "threshold":
+    if name in ("threshold", "days"):
         if type(value) is not int or not 1 <= value <= 100_000:
             raise ConfigError(f"{where}: must be a whole number from 1 to 100000")
         return value
@@ -140,6 +143,12 @@ def _check(rule: Rule, where: str) -> None:
         choices.append(("distinct", [rule.distinct], ("ip", "user", "path")))
     if rule.type == "sequence":
         choices.append(("then", [rule.then], KINDS))
+    if rule.type == "unusual":
+        choices += [
+            ("unusual", [rule.unusual], ("hour", "address")),
+            ("event", [rule.event], (LOGIN_OK,)),
+            ("group_by", [rule.group_by], ("user",)),
+        ]
     for name, values, allowed in choices:
         for value in values:
             if value not in allowed:
@@ -158,7 +167,9 @@ def build_rule(data: dict[str, Any], where: str) -> Rule:
         if name not in _KNOWN:
             raise ConfigError(f"{where}: unknown setting {name!r}")
     required = {"id", "title", "severity", "type", "event", "explain"}
-    if data.get("type") != "pattern":
+    if data.get("type") == "unusual":
+        required |= {"threshold"}
+    elif data.get("type") != "pattern":
         required |= {"threshold", "window"}
     if missing := required - set(data):
         raise ConfigError(f"{where}: missing {', '.join(sorted(missing))}")

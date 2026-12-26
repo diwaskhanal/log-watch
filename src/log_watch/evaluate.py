@@ -13,6 +13,7 @@ from __future__ import annotations
 import argparse
 import tempfile
 from collections import Counter
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -20,7 +21,7 @@ from log_watch.engine import Engine
 from log_watch.findings import Finding
 from log_watch.pipeline import Input, scan
 from log_watch.rules import Rule, load_rules
-from log_watch.samples import FILES, Attack, World, write_samples
+from log_watch.samples import FILES, Attack, World, make_weeks, make_world, write_samples
 
 _SLACK = 5.0  # seconds; attacks on whole logs may start with an ordinary error
 
@@ -69,11 +70,15 @@ def compare(world: World, findings: list[Finding], score: Score) -> None:
             score.missed_notes[f"{attack.rule}: {attack.note}"] += 1
 
 
-def evaluate(seeds: range, rules: list[Rule] | None = None) -> Score:
+def evaluate(
+    seeds: range,
+    rules: list[Rule] | None = None,
+    make: Callable[[int], World] = make_world,
+) -> Score:
     score = Score()
     for seed in seeds:
         with tempfile.TemporaryDirectory() as name:
-            world = write_samples(Path(name), seed)
+            world = write_samples(Path(name), seed, make(seed))
             engine = Engine(rules if rules is not None else load_rules())
             for _ in scan([Input(str(Path(name) / file)) for file in FILES.values()], engine):
                 pass
@@ -113,11 +118,16 @@ def main() -> None:
     parser.add_argument("--runs", type=int, default=20, help="number of sample days (default: 20)")
     parser.add_argument("--first-seed", type=int, default=1)
     args = parser.parse_args()
-    score = evaluate(range(args.first_seed, args.first_seed + args.runs))
+    seeds = range(args.first_seed, args.first_seed + args.runs)
+    print(f"One day of logs, {args.runs} times\n")
+    show(evaluate(seeds))
+    print(f"\n45 days of logins by ten people, {args.runs} times\n")
+    show(evaluate(seeds, make=make_weeks))
+
+
+def show(score: Score) -> None:
     print(table(score))
-    print(
-        f"\nSample days: {args.runs}. Related findings: {score.related}. Repeats: {score.repeats}."
-    )
+    print(f"\nRelated findings: {score.related}. Repeats: {score.repeats}.")
     for title, counts in (("Missed", score.missed_notes), ("False alarms", score.false_notes)):
         print(f"\n{title}:")
         for note, number in counts.most_common():

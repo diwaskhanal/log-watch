@@ -324,9 +324,9 @@
    ]
   },
   {
-   "id": "brute-force-22",
+   "id": "slow-guessing-22",
    "level": "hard",
-   "rule": "brute-force",
+   "rule": "slow-guessing",
    "source": "auth",
    "key": "198.51.100.53",
    "start": 1796095565.7560232,

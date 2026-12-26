@@ -15,6 +15,8 @@ from types import FrameType
 from log_watch import __version__
 from log_watch.config import Config, load_config
 from log_watch.engine import Alert, Engine
+from log_watch.findings import Finding
+from log_watch.history import History, HistoryError
 from log_watch.notify import Notifier, make_channels
 from log_watch.output.html import render
 from log_watch.output.report import Report
@@ -23,6 +25,8 @@ from log_watch.pipeline import Input, scan
 from log_watch.reader import Follower, iter_lines
 from log_watch.rules import SEVERITIES, ConfigError, Rule
 from log_watch.text import clean
+
+_SAVE_EVERY = 5.0  # seconds; follow does not write to the history file more often
 
 
 def warn(text: str) -> None:
@@ -56,6 +60,12 @@ def _parser() -> argparse.ArgumentParser:
         "--output", choices=("text", "json"), default="text", help="what to print (default: text)"
     )
     running.add_argument("--json", metavar="FILE", help="also save the result as JSON")
+    running.add_argument(
+        "--history",
+        metavar="FILE",
+        help="remember findings and normal logins in this file, for the "
+        "unusual-login rules and the dashboard",
+    )
     running.add_argument("--html", metavar="FILE", help="also save the result as a web page")
     running.add_argument(
         "--send-alerts",
@@ -95,12 +105,13 @@ def _parser() -> argparse.ArgumentParser:
     return parser
 
 
-def _make_engine(config: Config) -> Engine:
+def _make_engine(config: Config, history: History | None) -> Engine:
     return Engine(
         config.rules,
         allow_ips=config.allow_ips,
         allow_users=config.allow_users,
         repeat_every=config.alerts.repeat_every,
+        baseline=history.load_baseline() if history else None,
     )
 
 
@@ -119,9 +130,20 @@ def _save(report: Report, args: argparse.Namespace) -> None:
                 file.write(make())
 
 
-def _finish(report: Report, args: argparse.Namespace, notifier: Notifier | None) -> None:
+def _finish(
+    report: Report,
+    args: argparse.Namespace,
+    engine: Engine,
+    notifier: Notifier | None,
+    history: History | None,
+) -> None:
     try:
-        _save(report, args)
+        try:
+            _save(report, args)
+        finally:
+            if history:
+                history.save(engine.findings, engine.baseline)
+                history.close()
     finally:  # a full disk must not hold back the alerts
         if notifier:
             notifier.close()
@@ -130,7 +152,8 @@ def _finish(report: Report, args: argparse.Namespace, notifier: Notifier | None)
 def _scan(args: argparse.Namespace) -> int:
     config = load_config(args.config, tuple(args.rules))
     inputs = [Input(spec, config.zone) for spec in args.logs]
-    engine = _make_engine(config)
+    history = History(args.history) if args.history else None
+    engine = _make_engine(config, history)
     notifier = _make_notifier(config, args.send_alerts)
     for alert in scan(inputs, engine):
         if notifier and alert.is_new:  # a finished file has no "still going on"
@@ -142,7 +165,7 @@ def _scan(args: argparse.Namespace) -> int:
         else:
             Terminal(sys.stdout).report(report)
     finally:  # also when the output is cut off, as in "log-watch scan ... | head"
-        _finish(report, args, notifier)
+        _finish(report, args, engine, notifier, history)
     for item in inputs:
         if item.stats.error:
             warn(f"{item.stats.file}: {item.stats.error}")
@@ -191,7 +214,8 @@ def _follow(args: argparse.Namespace) -> int:
     if not 0.05 <= args.every <= 3600:
         raise ConfigError("--every must be between 0.05 and 3600 seconds")
     inputs = [Input(spec, config.zone, live=True) for spec in args.logs]
-    engine = _make_engine(config)
+    history = History(args.history) if args.history else None
+    engine = _make_engine(config, history)
     notifier = _make_notifier(config, args.send_alerts)
     terminal = Terminal(sys.stdout)
     signal.signal(signal.SIGTERM, _stop)  # sent by "docker stop" and systemd
@@ -205,17 +229,25 @@ def _follow(args: argparse.Namespace) -> int:
             terminal.alert(alert)
 
     warn(f"watching {len(inputs)} log(s) with {len(engine.active)} rules; press Ctrl+C to stop")
+    unsaved: list[Finding] = []
+    save_at = 0.0
     try:
         for item, line in _live_lines(inputs, args.from_start, args.every):
             event = item.event(line)
             if event is not None:
                 for alert in engine.process(event):
                     tell(alert)
+                    unsaved.append(alert.finding)
+                now = time.monotonic()
+                if history and (unsaved or engine.baseline.changed) and now >= save_at:
+                    history.save(unsaved, engine.baseline)
+                    unsaved.clear()
+                    save_at = now + _SAVE_EVERY
     except KeyboardInterrupt:
         pass
     finally:
         report = Report([item.stats for item in inputs], engine.findings, engine.not_kept)
-        _finish(report, args, notifier)
+        _finish(report, args, engine, notifier, history)
     Terminal(sys.stderr).report(report, details=False)
     return 0
 
@@ -244,6 +276,8 @@ def _describe(rule: Rule) -> Iterator[str]:
     if rule.type == "pattern":
         for name, pattern in rule.patterns:
             yield f"  Pattern:   {name}: {pattern.pattern}"
+    elif rule.type == "unusual":
+        yield f"  Limit:     needs {rule.threshold} earlier logins on {rule.days} different days"
     else:
         what = f"different {rule.distinct} values" if rule.type == "distinct" else "events"
         limit = f"  Limit:     {rule.threshold} {what} in {rule.window:g} seconds"
@@ -273,7 +307,7 @@ def main(argv: list[str] | None = None) -> int:
     run = {"scan": _scan, "follow": _follow, "report": _report, "rules": _rules}[args.command]
     try:
         return run(args)
-    except ConfigError as error:
+    except (ConfigError, HistoryError) as error:
         warn(str(error))
     except BrokenPipeError:  # for example "log-watch scan ... | head"
         os.dup2(os.open(os.devnull, os.O_WRONLY), sys.stdout.fileno())

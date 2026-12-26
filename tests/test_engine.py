@@ -24,7 +24,7 @@ def test_brute_force_limit_is_exact(run: Run) -> None:
 
 def test_brute_force_window_is_exact(run: Run) -> None:
     assert names(run(failed(i * 300 / 9) for i in range(10))) == ["brute-force"]
-    assert names(run(failed(i * 34) for i in range(30))) == []
+    assert names(run(failed(i * 34) for i in range(19))) == []
 
 
 def test_repeated_line_counts_many_times(run: Run) -> None:

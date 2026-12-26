@@ -313,7 +313,7 @@ def slow_guessing(world: World) -> None:
     times = world.times(START + world.random.uniform(3600, 20000), 40, 300, 700)
     for ts in times:
         world.ssh_login(ts, "root", ip, False)
-    world.attack("hard", "brute-force", "auth", ip, times, "one try every 5 to 12 minutes")
+    world.attack("hard", "slow-guessing", "auth", ip, times, "one try every 5 to 12 minutes")
 
 
 def short_guessing(world: World) -> None:
@@ -458,6 +458,61 @@ def typing_mistakes(world: World) -> None:
     world.mark_tricky("postgres", "a developer who makes mistakes while typing SQL")
 
 
+# --- a month and a half of logins, for the rules that learn ---
+
+
+def make_weeks(seed: int, days: int = 45) -> World:
+    """Ten people who log in over SSH. Networks come from the IPv6 documentation range."""
+    world = World(seed)
+    rnd = world.random
+    numbers = iter(rnd.sample(range(1, 0xFFFF), 500))
+
+    def place() -> str:
+        return f"2001:db8:{next(numbers):x}::{rnd.randint(1, 0xFFFF):x}"
+
+    office = place()
+    homes = {user: place() for user in STAFF}
+    begins = {user: rnd.uniform(2, 11) for user in STAFF}
+    roaming = STAFF[-1]
+    for day in range(days):
+        for user in STAFF:
+            if rnd.random() > (0.9 if day % 7 < 5 else 0.15):
+                continue
+            for _ in range(rnd.randint(1, 4)):
+                ts = START + day * DAY + (begins[user] + rnd.triangular(0, 9, 1)) * 3600
+                ip = place() if user == roaming else rnd.choice([office, homes[user]])
+                world.ssh_login(ts, user, ip, True)
+
+    people = rnd.sample(STAFF[:-1], 7)
+
+    def later(hour: float) -> float:
+        return START + (rnd.randint(25, days - 3) + hour / 24) * DAY
+
+    for user in people[:2]:
+        ts = later((begins[user] + rnd.uniform(1, 7)) % 24)
+        world.ssh_login(ts, user, place(), True)
+        world.attack("clear", "unusual-address", "auth", user, [ts], "a stolen password, by day")
+    user, ts = people[2], later((begins[people[2]] + rnd.uniform(14, 19)) % 24)
+    world.ssh_login(ts, user, place(), True)
+    world.attack("clear", "unusual-address", "auth", user, [ts], "a stolen password, at night",
+                 ("unusual-hour",))  # fmt: skip
+    user, ts = people[3], later((begins[people[3]] + rnd.uniform(14, 19)) % 24)
+    world.ssh_login(ts, user, homes[user], True)
+    world.attack("clear", "unusual-hour", "auth", user, [ts], "someone at a colleague's computer")
+    user, ts = roaming, later((begins[roaming] + rnd.uniform(1, 7)) % 24)
+    world.ssh_login(ts, user, place(), True)
+    world.attack("hard", "unusual-address", "auth", user, [ts], "an account that always moves")
+
+    user, trip = people[4], place()
+    for ts in world.times(later(begins[user] + 1), 4, 3600, 30000):
+        world.ssh_login(ts, user, trip, True)
+    world.mark_tricky(user, "a person on a trip")
+    user = people[5]
+    world.ssh_login(later((begins[user] + 13) % 24), user, homes[user], True)
+    world.mark_tricky(user, "a person who works late once")
+    return world
+
+
 _q = quote
 CLEAR: list[Callable[[World], None]] = [
     lambda world: brute_force(world, "auth"),
@@ -520,8 +575,8 @@ def make_world(seed: int) -> World:
     return world
 
 
-def write_samples(folder: Path, seed: int) -> World:
-    world = make_world(seed)
+def write_samples(folder: Path, seed: int, world: World | None = None) -> World:
+    world = world or make_world(seed)
     folder.mkdir(parents=True, exist_ok=True)
     for source, name in FILES.items():
         (folder / name).write_text(world.text(source), encoding="utf-8")
