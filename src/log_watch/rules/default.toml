@@ -171,6 +171,7 @@ title = "Sudden rise in Odoo errors"
 severity = "medium"
 type = "spike"
 event = "app_error"
+sources = ["odoo"]
 group_by = "source"
 threshold = 20
 window = "5m"
@@ -178,3 +179,61 @@ baseline = "1h"
 factor = 5
 explain = "Odoo wrote far more errors than it did in the hour before. This can be an attack, but is more often an ordinary fault. For that reason it has no ATT&CK technique."
 check = "Read the first errors in the Odoo log and look for a recent update or change."
+
+[[rule]]
+id = "server-error-spike"
+title = "Sudden rise in database or web server faults"
+severity = "medium"
+type = "spike"
+event = "app_error"
+sources = ["nginx-error", "postgres"]
+group_by = "source"
+threshold = 20
+window = "5m"
+baseline = "1h"
+factor = 5
+explain = "The database or nginx wrote far more errors than it did in the hour before. This can be an attack, but is more often an ordinary fault. For that reason it has no ATT&CK technique."
+check = "Read the first errors in that log. Look for a stopped service, a full disk or a recent update."
+
+[[rule]]
+id = "blocked-requests"
+title = "Many requests blocked by nginx"
+severity = "medium"
+type = "count"
+event = "request_blocked"
+group_by = "ip"
+threshold = 20
+window = "5m"
+attack_id = "T1595"
+attack_name = "Active Scanning"
+explain = "nginx refused many requests from one address, because a page is closed to it or because it asked too fast."
+check = "The block worked. Look in the access log for requests from this address that were not blocked."
+
+[[rule]]
+id = "database-login-failures"
+title = "Many failed database logins for one account"
+severity = "high"
+type = "count"
+event = "login_failed"
+sources = ["postgres"]
+group_by = "user"
+threshold = 10
+window = "5m"
+attack_id = "T1110.001"
+attack_name = "Brute Force: Password Guessing"
+explain = "Someone failed to log in to the database many times. A database should not be reachable from outside, so this matters more than on a website. It can also be a program with an old password."
+check = "Find out which machine connects. Close the database port to the outside, and turn on log_connections to see addresses."
+
+[[rule]]
+id = "database-probing"
+title = "Broken SQL reached the database"
+severity = "high"
+type = "count"
+event = "sql_error"
+group_by = "source"
+threshold = 5
+window = "10m"
+attack_id = "T1190"
+attack_name = "Exploit Public-Facing Application"
+explain = "The database was sent SQL with mistakes in it several times. Tools that look for SQL injection cause this, and it means their text got through the website to the database. A developer who types SQL by hand can cause it too."
+check = "Read the STATEMENT lines after the errors to see which page sent them, and fix that page."

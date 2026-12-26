@@ -434,6 +434,79 @@
    "keys": [
     "203.0.113.24"
    ]
+  },
+  {
+   "id": "blocked-requests-30",
+   "level": "clear",
+   "rule": "blocked-requests",
+   "source": "nginx-error",
+   "key": "198.51.100.5",
+   "start": 1796095026.3075042,
+   "end": 1796095125.1400247,
+   "note": "a flood that nginx blocks",
+   "also_ok": [],
+   "keys": [
+    "198.51.100.5"
+   ]
+  },
+  {
+   "id": "brute-force-31",
+   "level": "clear",
+   "rule": "brute-force",
+   "source": "nginx-error",
+   "key": "203.0.113.198",
+   "start": 1796149785.6687388,
+   "end": 1796149878.592254,
+   "note": "guessing a basic auth password",
+   "also_ok": [],
+   "keys": [
+    "203.0.113.198"
+   ]
+  },
+  {
+   "id": "database-login-failures-32",
+   "level": "clear",
+   "rule": "database-login-failures",
+   "source": "postgres",
+   "key": "postgres",
+   "start": 1796105533.907598,
+   "end": 1796105613.7079506,
+   "note": "guessing the database password",
+   "also_ok": [
+    "brute-force"
+   ],
+   "keys": [
+    "postgres",
+    "198.51.100.196"
+   ]
+  },
+  {
+   "id": "database-probing-33",
+   "level": "clear",
+   "rule": "database-probing",
+   "source": "postgres",
+   "key": "postgres",
+   "start": 1796101428.5422413,
+   "end": 1796101527.1646833,
+   "note": "SQL injection that reaches the database",
+   "also_ok": [],
+   "keys": [
+    "postgres"
+   ]
+  },
+  {
+   "id": "server-error-spike-34",
+   "level": "clear",
+   "rule": "server-error-spike",
+   "source": "postgres",
+   "key": "postgres",
+   "start": 1796130844.2779052,
+   "end": 1796131028.7804575,
+   "note": "the database runs out of connections",
+   "also_ok": [],
+   "keys": [
+    "postgres"
+   ]
   }
  ],
  "tricky_normal": [
@@ -461,6 +534,11 @@
    "id": "tricky-05",
    "key": "192.0.2.8",
    "note": "a search that holds the words 'union select'"
+  },
+  {
+   "id": "tricky-06",
+   "key": "postgres",
+   "note": "a developer who makes mistakes while typing SQL"
   }
  ]
 }

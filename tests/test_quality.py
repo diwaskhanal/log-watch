@@ -12,16 +12,16 @@ from log_watch.samples import make_world, write_samples
 def test_every_clear_attack_is_found() -> None:
     score = evaluate(range(1, 6))
     assert score.total(score.misses, "clear") == 0
-    assert score.total(score.hits, "clear") == 21 * 5
+    assert score.total(score.hits, "clear") == 26 * 5
     assert score.false_alarms.total() <= 5 * 5
     assert not [note for note in score.false_notes if "other traffic" in note]
-    assert "| **All** | 105/105 (100%)" in table(score)
+    assert "| **All** | 130/130 (100%)" in table(score)
 
 
 def test_scoring_notices_missing_rules() -> None:
     """The measurement itself must be able to fail."""
     score = evaluate(range(1, 2), [rule for rule in load_rules() if rule.id != "brute-force"])
-    assert score.misses["clear", "brute-force"] == 2
+    assert score.misses["clear", "brute-force"] == 3
 
 
 def test_same_seed_gives_same_logs(tmp_path: Path) -> None:

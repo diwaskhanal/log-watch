@@ -12,9 +12,19 @@ LOGIN_OK = "login_ok"
 UNKNOWN_USER = "unknown_user"
 WEB_REQUEST = "web_request"
 APP_ERROR = "app_error"
+REQUEST_BLOCKED = "request_blocked"
+SQL_ERROR = "sql_error"
 
-KINDS = (LOGIN_FAILED, LOGIN_OK, UNKNOWN_USER, WEB_REQUEST, APP_ERROR)
-SOURCES = ("auth", "web", "odoo")
+KINDS = (
+    LOGIN_FAILED,
+    LOGIN_OK,
+    UNKNOWN_USER,
+    WEB_REQUEST,
+    APP_ERROR,
+    REQUEST_BLOCKED,
+    SQL_ERROR,
+)
+SOURCES = ("auth", "web", "odoo", "nginx-error", "postgres")
 
 
 class Skip(enum.Enum):

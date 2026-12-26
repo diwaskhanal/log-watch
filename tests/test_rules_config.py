@@ -23,7 +23,7 @@ explain = "Slow guessing."
 
 def test_built_in_rules_are_explained_and_have_real_technique_numbers() -> None:
     rules = load_rules()
-    assert len(rules) == 11
+    assert len(rules) == 15
     for rule in rules:
         assert rule.explain and rule.check
         assert bool(rule.attack_id) == bool(rule.attack_name)
@@ -43,7 +43,7 @@ def test_extra_rules_add_and_replace(tmp_path: Path) -> None:
     assert "slow" in [rule.id for rule in load_rules([path])]
     path.write_text(GOOD.replace('"slow"', '"brute-force"'))
     rules = {rule.id: rule for rule in load_rules([path])}
-    assert len(rules) == 11 and rules["brute-force"].threshold == 20
+    assert len(rules) == 15 and rules["brute-force"].threshold == 20
 
 
 @pytest.mark.parametrize(

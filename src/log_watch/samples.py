@@ -21,6 +21,13 @@ from datetime import UTC, datetime
 from pathlib import Path
 from urllib.parse import quote, quote_plus
 
+FILES = {
+    "auth": "auth.log",
+    "web": "access.log",
+    "odoo": "odoo.log",
+    "nginx-error": "nginx-error.log",
+    "postgres": "postgres.log",
+}
 START = datetime(2026, 12, 1, tzinfo=UTC).timestamp()
 DAY = 86400.0
 
@@ -68,7 +75,7 @@ class World:
         self.random = random.Random(seed)
         self.attacks: list[Attack] = []
         self.tricky: list[Tricky] = []
-        self._lines: dict[str, list[tuple[float, str]]] = {"auth": [], "web": [], "odoo": []}
+        self._lines: dict[str, list[tuple[float, str]]] = {source: [] for source in FILES}
         pool = [f"{net}.{host}" for net in ("198.51.100", "203.0.113") for host in range(1, 255)]
         self.random.shuffle(pool)
         self._attackers = pool
@@ -115,6 +122,27 @@ class World:
             'Traceback (most recent call last):\n  File "http.py", line 1\nValueError: bad value'
         )
         self._lines["odoo"].append((ts + 0.0001, error))
+
+    def nginx_error(self, ts: float, message: str, ip: str, path: str = "/") -> None:
+        stamp = datetime.fromtimestamp(ts, UTC).strftime("%Y/%m/%d %H:%M:%S")
+        rest = f'client: {ip}, server: shop, request: "GET {path} HTTP/1.1", host: "shop"'
+        number = self.random.randint(1, 99999)
+        self._lines["nginx-error"].append((ts, f"{stamp} [error] 7#7: *{number} {message}, {rest}"))
+
+    def postgres(self, ts: float, level: str, message: str, process: int = 0) -> None:
+        stamp = datetime.fromtimestamp(ts, UTC).strftime("%Y-%m-%d %H:%M:%S.%f")[:-3]
+        process = process or self.random.randint(100, 99999)
+        self._lines["postgres"].append((ts, f"{stamp} UTC [{process}] {level}:  {message}"))
+
+    def postgres_login(self, ts: float, user: str, ip: str, ok: bool) -> None:
+        process, port = self.random.randint(100, 99999), self.random.randint(1024, 65535)
+        self.postgres(ts - 0.01, "LOG", f"connection received: host={ip} port={port}", process)
+        if ok:
+            text = f"connection authorized: user={user} database=shop"
+            self.postgres(ts, "LOG", text, process)
+        else:
+            text = f'password authentication failed for user "{user}"'
+            self.postgres(ts, "FATAL", text, process)
 
     # --- helpers ---
 
@@ -357,6 +385,79 @@ def innocent_words(world: World) -> None:
     world.mark_tricky("192.0.2.8", "a search that holds the words 'union select'")
 
 
+# --- nginx errors and PostgreSQL ---
+
+
+def normal_servers(world: World) -> None:
+    rnd = world.random
+    for _ in range(60):
+        ip = f"192.0.2.{rnd.randint(30, 250)}"
+        text = 'open() "/var/www/favicon.ico" failed (2: No such file or directory)'
+        world.nginx_error(world.moment(), text, ip, "/favicon.ico")
+    for _ in range(6):
+        text = "upstream timed out (110: Operation timed out) while reading response header"
+        world.nginx_error(world.moment(), f"{text} from upstream", "192.0.2.30", "/shop")
+    for _ in range(150):
+        world.postgres_login(world.moment(), "shop", "192.0.2.3", True)
+    for _ in range(10):
+        text = 'duplicate key value violates unique constraint "order_name_key"'
+        world.postgres(world.moment(), "ERROR", text)
+
+
+def blocked_flood(world: World) -> None:
+    ip = world.attacker()
+    times = world.times(world.moment(), world.random.randint(30, 90), 0.2, 3)
+    for ts in times:
+        world.nginx_error(ts, 'limiting requests, excess: 20.4 by zone "login"', ip, "/web/login")
+    world.attack("clear", "blocked-requests", "nginx-error", ip, times, "a flood that nginx blocks")
+
+
+def basic_auth_guessing(world: World) -> None:
+    ip = world.attacker()
+    times = world.times(world.moment(), world.random.randint(20, 60), 0.5, 6)
+    for ts in times:
+        world.nginx_error(ts, 'user "admin": password mismatch', ip, "/admin")
+    world.attack("clear", "brute-force", "nginx-error", ip, times, "guessing a basic auth password")
+
+
+def database_guessing(world: World) -> None:
+    ip = world.attacker()
+    times = world.times(world.moment(), world.random.randint(20, 90), 0.5, 6)
+    for ts in times:
+        world.postgres_login(ts, "postgres", ip, False)
+    world.attack("clear", "database-login-failures", "postgres", "postgres", times,
+                 "guessing the database password", ("brute-force",), ["postgres", ip])  # fmt: skip
+
+
+def database_probing(world: World) -> None:
+    times = world.times(world.moment(), world.random.randint(8, 30), 1, 20)
+    for ts in times:
+        text = world.random.choice(
+            [
+                'syntax error at or near "UNION" at character 41',
+                'unterminated quoted string at or near "\'" at character 38',
+                "each UNION query must have the same number of columns at character 52",
+            ]
+        )
+        world.postgres(ts, "ERROR", text)
+    world.attack("clear", "database-probing", "postgres", "postgres", times,
+                 "SQL injection that reaches the database")  # fmt: skip
+
+
+def database_faults(world: World) -> None:
+    times = world.times(world.moment(), world.random.randint(40, 90), 0.5, 4)
+    for ts in times:
+        world.postgres(ts, "FATAL", "sorry, too many clients already")
+    world.attack("clear", "server-error-spike", "postgres", "postgres", times,
+                 "the database runs out of connections")  # fmt: skip
+
+
+def typing_mistakes(world: World) -> None:
+    for ts in world.times(world.moment(), world.random.randint(1, 6), 20, 200):
+        world.postgres(ts, "ERROR", 'syntax error at or near "form" at character 10')
+    world.mark_tricky("postgres", "a developer who makes mistakes while typing SQL")
+
+
 _q = quote
 CLEAR: list[Callable[[World], None]] = [
     lambda world: brute_force(world, "auth"),
@@ -398,18 +499,25 @@ HARD: list[Callable[[World], None]] = [
     one_request("hard", "path-traversal", "/files?name=..%25252f..%25252fsecret",
                 "encoded three times"),
 ]  # fmt: skip
+# Kept apart, and added last, so that the older sample logs stay the same.
+SERVERS: list[Callable[[World], None]] = [
+    normal_servers,
+    blocked_flood,
+    basic_auth_guessing,
+    database_guessing,
+    database_probing,
+    database_faults,
+    typing_mistakes,
+]
 TRICKY = [forgot_password, shared_office, old_script, dead_links, innocent_words]
 
 
 def make_world(seed: int) -> World:
     world = World(seed)
     normal(world)
-    for scenario in [*CLEAR, *HARD, *TRICKY]:
+    for scenario in [*CLEAR, *HARD, *TRICKY, *SERVERS]:
         scenario(world)
     return world
-
-
-FILES = {"auth": "auth.log", "web": "access.log", "odoo": "odoo.log"}
 
 
 def write_samples(folder: Path, seed: int) -> World:
