@@ -4,20 +4,32 @@ log-watch reads server logs, spots suspicious activity and sends alerts. It unde
 
 It only watches and reports. It never blocks an address and never contacts the machines it sees in the logs.
 
-![A report made from the sample logs](docs/report.jpg)
+![A password attack is caught while it happens](docs/demo.gif)
 
-*A report made from the sample logs. All data is made up.*
+*`log-watch demo`: a made-up password attack is caught while it happens.*
 
 ![The dashboard with three weeks of alerts](docs/dashboard.jpg)
 
 *The dashboard, with three weeks of made-up alerts.*
 
-## Quick start
+## Try it in one minute
 
 With Docker:
 
 ```bash
+git clone https://github.com/diwaskhanal/log-watch.git
+cd log-watch
 docker build -t log-watch .
+docker run --rm -t log-watch demo
+```
+
+The demo plays a made-up attack through the real rules. It needs no server, no log files and no network.
+
+## Quick start
+
+With Docker, after the build above:
+
+```bash
 docker run --rm -v "$PWD/examples/logs:/logs:ro" log-watch scan auth.log access.log odoo.log nginx-error.log postgres.log
 ```
 
@@ -26,8 +38,13 @@ Or with Python 3.11 or newer. There are no other packages to install.
 ```bash
 python3 -m venv .venv
 .venv/bin/pip install .
+.venv/bin/log-watch demo
 .venv/bin/log-watch scan examples/logs/*.log --html report.html
 ```
+
+![A report made from the sample logs](docs/report.jpg)
+
+*A report made from the sample logs. All data is made up.*
 
 ## Commands
 
@@ -37,6 +54,7 @@ python3 -m venv .venv
 | `log-watch follow LOG...` | Watches live files until you stop it, and keeps going when logs are rotated |
 | `log-watch report result.json -o report.html` | Turns a saved result into a web page |
 | `log-watch dashboard history.db` | Shows past alerts in the browser |
+| `log-watch demo` | Plays a made-up attack and catches it |
 | `log-watch rules` | Lists the rules. `log-watch rules brute-force` explains one |
 
 Useful options for `scan` and `follow`:

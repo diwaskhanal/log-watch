@@ -1,4 +1,4 @@
-"""The command line: scan, follow, report, dashboard and rules."""
+"""The command line: scan, follow, report, dashboard, rules and demo."""
 
 from __future__ import annotations
 
@@ -14,7 +14,7 @@ from collections.abc import Iterator
 from pathlib import Path
 from types import FrameType
 
-from log_watch import __version__
+from log_watch import __version__, demo
 from log_watch.config import Config, load_config
 from log_watch.dashboard import make_server
 from log_watch.engine import Alert, Engine
@@ -112,6 +112,9 @@ def _parser() -> argparse.ArgumentParser:
 
     command = commands.add_parser("rules", parents=[settings], help="list, explain and check rules")
     command.add_argument("rule", nargs="?", metavar="ID", help="show one rule in full")
+
+    command = commands.add_parser("demo", help="play a made-up attack and watch it get caught")
+    command.add_argument("--fast", action="store_true", help="do not pause between the lines")
     return parser
 
 
@@ -330,6 +333,11 @@ def _rules(args: argparse.Namespace) -> int:
     return 0
 
 
+def _demo(args: argparse.Namespace) -> int:
+    demo.run(sys.stdout, 0.0 if args.fast else 0.4)
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     args = _parser().parse_args(argv)
     commands = {
@@ -338,6 +346,7 @@ def main(argv: list[str] | None = None) -> int:
         "report": _report,
         "dashboard": _dashboard,
         "rules": _rules,
+        "demo": _demo,
     }
     run = commands[args.command]
     try:
