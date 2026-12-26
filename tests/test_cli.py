@@ -12,6 +12,7 @@ from pathlib import Path
 import pytest
 
 from log_watch.cli import main
+from tests.conftest import run_with_closed_output
 
 LOGS = [f"examples/logs/{name}" for name in ("auth.log", "access.log", "odoo.log")]
 
@@ -108,3 +109,13 @@ def test_follow_through_rotation(tmp_path: Path, rotate: str) -> None:
     assert (alert["rule"], alert["key"], alert["new"]) == ("brute-force", "203.0.113.9", True)
     assert "was rotated" in errors
     assert json.loads(result.read_text())["findings"][0]["count"] == 10
+
+
+@pytest.mark.parametrize("command", [["scan"], ["follow", "--from-start"]])
+def test_cut_output_does_not_lose_the_files(command: list[str], tmp_path: Path) -> None:
+    log, result, page = tmp_path / "auth.log", tmp_path / "r.json", tmp_path / "r.html"
+    log.write_text(ssh_lines(10))
+    options = ["--json", str(result), "--html", str(page)]
+    assert run_with_closed_output(*command, str(log), *options) == 2
+    assert json.loads(result.read_text())["findings"]
+    assert "203.0.113.9" in page.read_text()

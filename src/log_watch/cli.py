@@ -119,6 +119,14 @@ def _save(report: Report, args: argparse.Namespace) -> None:
                 file.write(make())
 
 
+def _finish(report: Report, args: argparse.Namespace, notifier: Notifier | None) -> None:
+    try:
+        _save(report, args)
+    finally:  # a full disk must not hold back the alerts
+        if notifier:
+            notifier.close()
+
+
 def _scan(args: argparse.Namespace) -> int:
     config = load_config(args.config, tuple(args.rules))
     inputs = [Input(spec, config.zone) for spec in args.logs]
@@ -128,13 +136,13 @@ def _scan(args: argparse.Namespace) -> int:
         if notifier and alert.is_new:  # a finished file has no "still going on"
             notifier.add(alert)
     report = Report([item.stats for item in inputs], engine.findings, engine.not_kept)
-    if args.output == "json":
-        sys.stdout.write(report.to_json())
-    else:
-        Terminal(sys.stdout).report(report)
-    _save(report, args)
-    if notifier:
-        notifier.close()
+    try:
+        if args.output == "json":
+            sys.stdout.write(report.to_json())
+        else:
+            Terminal(sys.stdout).report(report)
+    finally:  # also when the output is cut off, as in "log-watch scan ... | head"
+        _finish(report, args, notifier)
     for item in inputs:
         if item.stats.error:
             warn(f"{item.stats.file}: {item.stats.error}")
@@ -189,12 +197,12 @@ def _follow(args: argparse.Namespace) -> int:
     signal.signal(signal.SIGTERM, _stop)  # sent by "docker stop" and systemd
 
     def tell(alert: Alert) -> None:
+        if notifier:  # first, because printing can fail
+            notifier.add(alert)
         if args.output == "json":
             print(json.dumps(alert.finding.to_dict() | {"new": alert.is_new}), flush=True)
         else:
             terminal.alert(alert)
-        if notifier:
-            notifier.add(alert)
 
     warn(f"watching {len(inputs)} log(s) with {len(engine.active)} rules; press Ctrl+C to stop")
     try:
@@ -205,10 +213,9 @@ def _follow(args: argparse.Namespace) -> int:
                     tell(alert)
     except KeyboardInterrupt:
         pass
-    report = Report([item.stats for item in inputs], engine.findings, engine.not_kept)
-    _save(report, args)
-    if notifier:
-        notifier.close()
+    finally:
+        report = Report([item.stats for item in inputs], engine.findings, engine.not_kept)
+        _finish(report, args, notifier)
     Terminal(sys.stderr).report(report, details=False)
     return 0
 

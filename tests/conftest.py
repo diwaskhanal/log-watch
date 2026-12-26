@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+import os
+import subprocess
+import sys
 from collections.abc import Callable, Iterable
 
 import pytest
@@ -34,3 +37,20 @@ def web(
     offset: float, path: str, status: int = 200, ip: str = "203.0.113.5", **more: object
 ) -> Event:
     return Event(T0 + offset, "web_request", "web", ip, path=path, status=status, raw=path, **more)  # type: ignore[arg-type]
+
+
+def run_with_closed_output(*args: str, **env: str) -> int:
+    """Run log-watch with nobody left to read its output, as in "log-watch ... | head"."""
+    reader, writer = os.pipe()
+    os.close(reader)
+    try:
+        return subprocess.run(
+            [sys.executable, "-u", "-m", "log_watch", *args],
+            stdout=writer,
+            stderr=subprocess.DEVNULL,
+            env=os.environ | env,
+            timeout=30,
+            check=False,
+        ).returncode
+    finally:
+        os.close(writer)

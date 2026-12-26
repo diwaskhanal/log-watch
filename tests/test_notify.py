@@ -6,6 +6,7 @@ import threading
 import time
 from collections.abc import Iterator
 from http.server import BaseHTTPRequestHandler, HTTPServer
+from pathlib import Path
 from typing import Any
 
 import pytest
@@ -14,7 +15,7 @@ from log_watch.config import AlertConfig, EmailConfig, WebhookConfig
 from log_watch.engine import Alert, Engine
 from log_watch.notify import Email, Notifier, SendError, Webhook, make_channels
 from log_watch.rules import ConfigError, load_rules
-from tests.conftest import failed
+from tests.conftest import failed, run_with_closed_output
 
 EVIL = "<!channel> @everyone ```\r\nBcc: x@example.com https://example.com"
 
@@ -204,3 +205,16 @@ def test_an_alert_is_not_changed_while_it_waits() -> None:
     alert.finding.seen.count = 999
     notifier.close()
     assert Slow.counts == [10]
+
+
+@pytest.mark.parametrize("command", [["scan"], ["follow", "--from-start"]])
+def test_cut_output_does_not_lose_alerts(
+    command: list[str], receiver: Receiver, tmp_path: Path
+) -> None:
+    log, config = tmp_path / "auth.log", tmp_path / "config.toml"
+    now = time.strftime("%Y-%m-%dT%H:%M:%S+00:00", time.gmtime())
+    log.write_text(f"{now} h sshd[1]: Failed password for root from 203.0.113.9 port 1 ssh2\n" * 10)
+    config.write_text('[alerts]\nmin_severity = "low"\n[alerts.webhook]\nallow_http = true\n')
+    options = ["-c", str(config), "--send-alerts"]
+    run_with_closed_output(*command, str(log), *options, LOG_WATCH_WEBHOOK_URL=receiver.url)
+    assert "203.0.113.9" in str(receiver.bodies)
