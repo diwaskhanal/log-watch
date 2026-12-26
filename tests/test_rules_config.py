@@ -81,7 +81,7 @@ def test_bad_pattern_is_explained(tmp_path: Path) -> None:
 def test_example_config_loads() -> None:
     config = load_config("examples/config.toml")
     rules = {rule.id: rule for rule in config.rules}
-    assert "slow-brute-force" in rules
+    assert "slow-path-scanning" in rules
     assert config.alerts.webhook and config.alerts.email
 
 

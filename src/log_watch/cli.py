@@ -1,19 +1,22 @@
-"""The command line: scan, follow, report and rules."""
+"""The command line: scan, follow, report, dashboard and rules."""
 
 from __future__ import annotations
 
 import argparse
+import contextlib
 import json
 import os
 import signal
 import sys
 import time
+import webbrowser
 from collections.abc import Iterator
 from pathlib import Path
 from types import FrameType
 
 from log_watch import __version__
 from log_watch.config import Config, load_config
+from log_watch.dashboard import make_server
 from log_watch.engine import Alert, Engine
 from log_watch.findings import Finding
 from log_watch.history import History, HistoryError
@@ -99,6 +102,13 @@ def _parser() -> argparse.ArgumentParser:
     command = commands.add_parser("report", help="turn a saved JSON result into a web page")
     command.add_argument("result", metavar="JSON", help="file made with --json")
     command.add_argument("-o", "--html", metavar="FILE", help="web page to write")
+
+    command = commands.add_parser(
+        "dashboard", help="show past alerts in the browser, on this computer only"
+    )
+    command.add_argument("history", metavar="FILE", help="file made with --history")
+    command.add_argument("--port", type=int, default=8321, help="default: 8321; 0 picks a free one")
+    command.add_argument("--no-browser", action="store_true", help="only print the address")
 
     command = commands.add_parser("rules", parents=[settings], help="list, explain and check rules")
     command.add_argument("rule", nargs="?", metavar="ID", help="show one rule in full")
@@ -266,6 +276,24 @@ def _report(args: argparse.Namespace) -> int:
     return 0
 
 
+def _dashboard(args: argparse.Namespace) -> int:
+    if not 0 <= args.port <= 65535:
+        raise ConfigError("--port must be between 0 and 65535")
+    try:
+        server, address = make_server(args.history, args.port)
+    except OSError as error:
+        raise ConfigError(f"cannot use port {args.port}: {error}; try --port 0") from error
+    signal.signal(signal.SIGTERM, _stop)
+    warn(f"dashboard at {address}")
+    warn("anyone with this address can read it on this computer; press Ctrl+C to stop")
+    with server:
+        if not args.no_browser:
+            webbrowser.open(address)
+        with contextlib.suppress(KeyboardInterrupt):
+            server.serve_forever()
+    return 0
+
+
 def _describe(rule: Rule) -> Iterator[str]:
     yield f"{rule.id} ({rule.severity}{'' if rule.enabled else ', turned off'})"
     yield f"  {rule.title}. {rule.explain}"
@@ -304,7 +332,14 @@ def _rules(args: argparse.Namespace) -> int:
 
 def main(argv: list[str] | None = None) -> int:
     args = _parser().parse_args(argv)
-    run = {"scan": _scan, "follow": _follow, "report": _report, "rules": _rules}[args.command]
+    commands = {
+        "scan": _scan,
+        "follow": _follow,
+        "report": _report,
+        "dashboard": _dashboard,
+        "rules": _rules,
+    }
+    run = commands[args.command]
     try:
         return run(args)
     except (ConfigError, HistoryError) as error:

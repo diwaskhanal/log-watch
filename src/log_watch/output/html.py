@@ -17,7 +17,7 @@ from log_watch.output.report import Report
 
 _MAX_TIMELINE = 12
 
-_CSS = """
+CSS = """
 :root{color-scheme:light dark;--page:#f6f6f4;--card:#fff;--ink:#1c1c1a;--soft:#5f5e5a;
 --line:#dddcd6;--track:#ecebe6;--code:#f3f2ee;--critical:#dc3c3d;--high:#f18a59;--medium:#fbb315;
 --low:#8d8c86}
@@ -59,7 +59,7 @@ minmax(0,1fr)}.ends{grid-column:1}dl{grid-template-columns:minmax(0,1fr);gap:0}d
 """
 
 
-def _level(severity: str) -> str:
+def level(severity: str) -> str:
     name = escape(severity)
     return f'<span class="level"><span class="dot {name}"></span>{name.capitalize()}</span>'
 
@@ -79,7 +79,7 @@ def _timeline(report: Report) -> str:
         )
         label = f"{item.title}: {when(item.seen.first_seen)} to {when(item.seen.last_seen)}"
         rows.append(
-            f'<div class="row"><div>{_level(item.severity)} {escape(item.title)} '
+            f'<div class="row"><div>{level(item.severity)} {escape(item.title)} '
             f'<span class="key soft">{escape(item.key)}</span></div>'
             f'<svg viewBox="0 0 1000 10" preserveAspectRatio="none" role="img" '
             f'aria-label="{escape(label)}"><title>{escape(label)}</title>'
@@ -98,13 +98,13 @@ def _timeline(report: Report) -> str:
     )
 
 
-def _finding(item: Finding) -> str:
+def finding_card(item: Finding) -> str:
     details = "".join(
         f"<dt>{escape(name)}</dt><dd>{escape(text)}</dd>" for name, text in facts(item)
     )
     lines = "\n".join(f"{line.file}:{line.line}  {line.text}" for line in item.seen.evidence)
     return (
-        f'<article class="card"><div class="head">{_level(item.severity)}'
+        f'<article class="card"><div class="head">{level(item.severity)}'
         f'<h3>{escape(item.title)}</h3><span class="key">{escape(item.key)}</span></div>'
         f"<p>{escape(item.explain)}</p><dl>{details}</dl>"
         f"<p><b>What to check:</b> {escape(item.check)}</p>"
@@ -129,15 +129,15 @@ def _inputs(report: Report) -> str:
 
 def render(report: Report) -> str:
     tiles = "".join(
-        f'<div class="card">{_level(name)}<b>{number}</b></div>'
+        f'<div class="card">{level(name)}<b>{number}</b></div>'
         for name, number in report.totals().items()
     )
-    findings = "".join(_finding(item) for item in report.findings) or (
+    findings = "".join(finding_card(item) for item in report.findings) or (
         '<p class="card">Nothing suspicious was found. This only covers the rules that ran.</p>'
     )
     if report.not_kept:
         findings += f'<p class="card">{report.not_kept:,} more findings are not shown.</p>'
-    style_hash = base64.b64encode(hashlib.sha256(_CSS.encode()).digest()).decode()
+    style_hash = base64.b64encode(hashlib.sha256(CSS.encode()).digest()).decode()
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -147,7 +147,7 @@ content="default-src 'none'; style-src 'sha256-{style_hash}'; base-uri 'none'; f
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <title>log-watch report</title>
-<style>{_CSS}</style>
+<style>{CSS}</style>
 </head>
 <body>
 <main>
